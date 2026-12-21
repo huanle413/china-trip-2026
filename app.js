@@ -430,7 +430,7 @@
     s.places.forEach(function (id) { var p = places[id]; if (p && p.ll && !(pts && p.cityOnly)) lls.push(p.ll); });
     if (!lls.length) { var c = D.cities.shanghai; lls.push([c.lat, c.lng]); }
     var desktop = window.matchMedia("(min-width: 960px)").matches;
-    var opts = { animate: !instant, duration: 0.9, paddingTopLeft: [desktop ? 60 : 30, desktop ? 80 : 60], paddingBottomRight: [desktop ? 190 : 120, desktop ? 160 : 84], maxZoom: 14 };
+    var opts = { animate: !instant, duration: 0.9, paddingTopLeft: [desktop ? 60 : 30, desktop ? 120 : 100], paddingBottomRight: [desktop ? 190 : 120, desktop ? 160 : 84], maxZoom: 14 };
     if (lls.length === 1) {
       var p0 = s.places.map(function (id) { return places[id]; }).filter(Boolean)[0];
       var z = p0 && p0.cityOnly ? 11 : (p0 && p0.hotel ? 13 : 14);
