@@ -370,7 +370,7 @@
     if (s.route) s.route.forEach(function (id) { if (places[id] && places[id].ll) lls.push(places[id].ll); });
     s.places.forEach(function (id) { var p = places[id]; if (p && p.ll) lls.push(p.ll); });
     if (!lls.length) { var c = D.cities.shanghai; lls.push([c.lat, c.lng]); }
-    var opts = { animate: !instant, duration: 0.9, padding: [50, 50], maxZoom: 14 };
+    var opts = { animate: !instant, duration: 0.9, paddingTopLeft: [40, 70], paddingBottomRight: [110, 40], maxZoom: 14 };
     var caption = s.title;
     if (lls.length === 1) {
       var p0 = s.places.map(function (id) { return places[id]; }).filter(Boolean)[0];
