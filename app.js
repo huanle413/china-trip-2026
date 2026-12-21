@@ -274,8 +274,15 @@
           if (noLabels || /poi/.test(l.id)) { gl.setLayoutProperty(l.id, "visibility", "none"); return; }
           var tf = l.layout && l.layout["text-field"];
           if (tf && JSON.stringify(tf).indexOf("name") >= 0) gl.setLayoutProperty(l.id, "text-field", NAME_EXPR);
-          gl.setPaintProperty(l.id, "text-color", /place|city|town|country|state|village/.test(l.id) ? "#3b1d18" : "#6b5348");
+          var isPlace = /place|city|town|country|state|village|label_other|capital/.test(l.id);
+          gl.setPaintProperty(l.id, "text-color", isPlace ? "#3b1d18" : "#5a4036");
           gl.setPaintProperty(l.id, "text-halo-color", "#f7efdd");
+          gl.setPaintProperty(l.id, "text-halo-width", 1.6);
+          // chữ to hơn cho người lớn tuổi dễ đọc
+          if (/city|capital/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", ["interpolate", ["linear"], ["zoom"], 4, 13, 8, 17, 12, 20]);
+          else if (/town|village|place|label_other/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", ["interpolate", ["linear"], ["zoom"], 8, 12.5, 13, 16]);
+          else if (/water/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", 14);
+          else if (/highway|road|street|transportation/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", ["interpolate", ["linear"], ["zoom"], 12, 12, 16, 15]);
         } else if (l.type === "background") gl.setPaintProperty(l.id, "background-color", "#f3ead6");
         else if (l.type === "fill" && /water/.test(l.id)) gl.setPaintProperty(l.id, "fill-color", "#c9d8d2");
         else if (l.type === "line" && /waterway/.test(l.id)) gl.setPaintProperty(l.id, "line-color", "#b9cdc6");
