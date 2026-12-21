@@ -10,7 +10,9 @@
   var VEHICLE = { flight: "✈️", bus: "🚌", meal: "🚌" };
   var GL_STYLE = "https://tiles.openfreemap.org/styles/positron";
   var GL_ATTR = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
-  var OSM_RASTER = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  // Dự phòng khi máy không chạy được bản đồ vector: bản đồ ảnh Esri, tên địa danh bằng chữ Latin/tiếng Anh
+  var RASTER = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+  var RASTER_ATTR = "Bản đồ © Esri, HERE, Garmin, © OpenStreetMap";
   // Tên trên bản đồ: ưu tiên tiếng Việt, rồi tiếng Anh, rồi phiên âm Latin – không hiện chữ Hán
   var NAME_EXPR = ["coalesce", ["get", "name:vi"], ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ["get", "name_int"], ["get", "name"]];
   var FLOWER = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="6" r="3.6"/><circle cx="17.2" cy="9" r="3.6"/><circle cx="17.2" cy="15" r="3.6"/><circle cx="12" cy="18" r="3.6"/><circle cx="6.8" cy="15" r="3.6"/><circle cx="6.8" cy="9" r="3.6"/></g><circle cx="12" cy="12" r="2.6" fill="#f1d58e"/></svg>';
@@ -299,7 +301,7 @@
     rasterLayer(target, noLabels);
   }
   function rasterLayer(target, noLabels) {
-    L.tileLayer(OSM_RASTER, { maxZoom: 19, attribution: noLabels ? "" : '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', className: "tiles" }).addTo(target);
+    L.tileLayer(RASTER, { maxZoom: 18, attribution: noLabels ? "" : RASTER_ATTR, className: "tiles" }).addTo(target);
   }
   function initMap() {
     map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 3, maxZoom: 17, zoomSnap: 0.25 });

@@ -2,7 +2,7 @@
    - itinerary.json: luôn lấy bản mới nhất từ mạng, mất mạng thì dùng bản đã lưu.
    - Các file của trang: dùng bản đã lưu, đồng thời cập nhật ngầm.
    - Ảnh & nền bản đồ: lưu lại sau lần xem đầu tiên. */
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL = "shell-" + VERSION;
 const RUNTIME = "runtime-" + VERSION;
 const ASSETS = [
@@ -49,7 +49,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  if (/tiles\.openfreemap\.org|tile\.openstreetmap\.org|upload\.wikimedia\.org/.test(url.host)) {
+  if (/tiles\.openfreemap\.org|server\.arcgisonline\.com|upload\.wikimedia\.org/.test(url.host)) {
     e.respondWith(caches.open(RUNTIME).then(async (c) => {
       const hit = await c.match(req);
       const net = fetch(req).then((res) => { c.put(req, res.clone()); trimRuntime(600); return res; }).catch(() => hit);

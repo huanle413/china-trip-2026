@@ -83,7 +83,7 @@ body.map-small{--mapH:20vh}
 .leaflet-control-zoom a{border-radius:0!important;color:var(--ink)!important}
 .leaflet-bar{border-radius:0!important;border:1px solid var(--line)!important;box-shadow:none!important}
 .leaflet-control-attribution{font-size:10px;background:rgba(247,239,221,.85)!important}
-.tiles{filter:sepia(.25) saturate(.8)}
+.tiles{filter:sepia(.18) saturate(.85)}
 .inset{position:absolute;z-index:500;left:10px;bottom:10px;width:118px;height:94px;overflow:hidden;border:2px solid var(--cream);outline:1px solid var(--line);background:#e9e0cc;pointer-events:none}
 #inset{position:absolute;inset:0}
 .inset-label{position:absolute;z-index:600;left:0;top:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);background:var(--ox);padding:1px 6px}
