@@ -1,0 +1,343 @@
+{
+  "_huong_dan": "Mọi giờ trong file này là GIỜ TRUNG QUỐC (UTC+8). Mỗi mục trong 'segments' là một thẻ trên trang. Sửa start/end để đổi giờ, sửa title/note để đổi nội dung. 'places' là danh sách địa điểm dùng chung.",
+  "updated": "2026-12-22",
+  "trip": {
+    "title": "Tour Trung Quốc",
+    "route": "Thượng Hải · Ô Trấn · Hàng Châu",
+    "dates": "24 – 28/12/2026 · 5 ngày 4 đêm",
+    "leader": { "name": "Huỳnh Minh Khoa", "role": "Trưởng đoàn", "phone": "+84938949091", "phoneDisplay": "0938 949 091" },
+    "flights": "HO1328 SGN → PVG · HO1327 PVG → SGN"
+  },
+
+  "cities": {
+    "hcm":      { "name": "TP.HCM",    "lat": 10.7769, "lng": 106.7009 },
+    "shanghai": { "name": "Thượng Hải", "zh": "上海", "lat": 31.2304, "lng": 121.4737 },
+    "wuzhen":   { "name": "Ô Trấn",    "zh": "乌镇", "lat": 30.7448, "lng": 120.4870 },
+    "hangzhou": { "name": "Hàng Châu", "zh": "杭州", "lat": 30.2741, "lng": 120.1551 }
+  },
+
+  "images": {
+    "pvg":        { "file": "Shanghai_Pudong_Airport_2024_(cropped).jpg", "hash": "8/89" },
+    "wuzhen":     { "file": "1_wuzhen_aerial_2023.jpg", "hash": "3/3a" },
+    "qingshan":   { "file": "20200503青山湖.jpg", "hash": "c/c8" },
+    "westlake":   { "file": "West_Lake,_Hangzhou_2025.jpg", "hash": "1/17" },
+    "yuefei":     { "file": "20230629_Yuewang_Miao.jpg", "hash": "6/6b" },
+    "qinghefang": { "file": "杭州清河坊.JPG", "hash": "0/06" },
+    "songcheng":  { "file": "Song_Dynasty_City_(2970193581).jpg", "hash": "5/59" },
+    "hangzhou":   { "file": "杭州钱江新城_4_(cropped).jpg", "hash": "6/6b" },
+    "jade":       { "file": "(2024)_Mahavira_Hall,_Jade_Buddha_Temple,_Shanghai_-_img_04.jpg", "hash": "b/bf" },
+    "bund":       { "file": "The_Bund_2.jpg", "hash": "5/5a" },
+    "citygod":    { "file": "Shanghai_-_Yu_Garden_-_0035.jpg", "hash": "4/45" },
+    "nanjing":    { "file": "East_Nanjing_Road_2020_(50361842166).jpg", "hash": "9/9f" },
+    "huangpu":    { "file": "20090426_Shanghai_5243.jpg", "hash": "7/72" },
+    "skyline":    { "file": "Huangpu_Park_20124-Shanghai_(32208802494).jpg", "hash": "4/4c" },
+    "pearl":      { "file": "Oriental_Pearl_Tower_20251126.jpg", "hash": "6/6d" },
+    "xintiandi":  { "file": "Xintiandi5.jpg", "hash": "7/7f" }
+  },
+
+  "places": {
+    "sgn": {
+      "name": "Sân bay Tân Sơn Nhất", "zh": "新山一国际机场", "city": "hcm",
+      "lat": 10.8188, "lng": 106.6519,
+      "desc": "Ga quốc tế. Trưởng đoàn đón và làm thủ tục check-in cho cả đoàn."
+    },
+    "pvg": {
+      "name": "Sân bay Phố Đông", "zh": "上海浦东国际机场", "city": "shanghai",
+      "lat": 31.1443, "lng": 121.8083, "img": "pvg",
+      "desc": "Sân bay quốc tế lớn nhất Thượng Hải, ở phía đông thành phố. Đoàn làm thủ tục nhập cảnh tại đây."
+    },
+    "wuzhen": {
+      "name": "Ô Trấn", "zh": "乌镇", "city": "wuzhen",
+      "lat": 30.7448, "lng": 120.4870, "img": "wuzhen",
+      "desc": "Thị trấn sông nước khoảng 1.300 năm tuổi, được UNESCO công nhận. Nhà gỗ san sát hai bên kênh, cầu đá vòm, thuyền chèo qua lại – đúng chất Giang Nam xưa. Buổi tối đèn lồng thắp dọc kênh, rất đáng đi dạo."
+    },
+    "wuzhen_hotel": {
+      "name": "Khách sạn tại Ô Trấn", "city": "wuzhen", "lat": 30.7448, "lng": 120.4870, "img": "wuzhen",
+      "hotel": true, "pending": true,
+      "desc": "Tongan Inn / Waterside hoặc tương đương. Tên chính xác sẽ cập nhật sau."
+    },
+    "qingshan": {
+      "name": "Hồ Thanh Sơn", "zh": "青山湖", "city": "hangzhou",
+      "lat": 30.2614, "lng": 119.7672, "img": "qingshan",
+      "desc": "Hồ lớn ở Lâm An, phía tây Hàng Châu, bao quanh bởi rừng xanh. Nổi tiếng với rừng thủy sam mọc ngay giữa mặt nước – khung cảnh như tranh vẽ."
+    },
+    "westlake": {
+      "name": "Tây Hồ", "zh": "西湖", "city": "hangzhou",
+      "lat": 30.2469, "lng": 120.1442, "img": "westlake",
+      "desc": "Biểu tượng của Hàng Châu, di sản thế giới UNESCO. Hồ nằm giữa núi đồi, chùa tháp và các con đê cổ. Có thể đi du thuyền trên hồ (tự túc)."
+    },
+    "yuefei": {
+      "name": "Miếu Nhạc Phi", "zh": "岳王庙", "city": "hangzhou",
+      "lat": 30.2554, "lng": 120.1372, "img": "yuefei",
+      "desc": "Đền thờ danh tướng Nhạc Phi thời Nam Tống – biểu tượng của lòng trung nghĩa trong văn hóa Trung Hoa. Nằm ở bờ bắc Tây Hồ. Đoàn chụp hình bên ngoài."
+    },
+    "qinghefang": {
+      "name": "Phố cổ Thanh Hà Phường", "zh": "清河坊 · 河坊街", "city": "hangzhou",
+      "lat": 30.2434, "lng": 120.1691, "img": "qinghefang",
+      "desc": "Phố lát đá, mái ngói cổ kiểu Giang Nam; thiên đường ăn vặt và quà lưu niệm (trà Long Tỉnh, quạt, lụa). Có Nhà Đồng Giang Nam với kiến trúc gỗ – đá đặc trưng vùng sông nước."
+    },
+    "songcheng": {
+      "name": "Show Tống Thành – Thiên Cổ Tình", "zh": "宋城千古情", "city": "hangzhou",
+      "lat": 30.1719, "lng": 120.0936, "img": "songcheng",
+      "desc": "Show diễn sân khấu lớn kể lại lịch sử và truyền thuyết Hàng Châu, nhiều hiệu ứng nước, ánh sáng. Hàng Châu là nơi khởi đầu chuỗi show Thiên Cổ Tình. Đoàn mình không đi – chỉ để đọc thêm."
+    },
+    "hz_hotel": {
+      "name": "New Century Hotel Hàng Châu", "zh": "杭州开元萧山宾馆", "city": "hangzhou",
+      "lat": 30.1665, "lng": 120.2680, "approx": true, "img": "hangzhou", "hotel": true,
+      "address": "No. 77 Renmin Road, Xiaoshan District, Hangzhou",
+      "addressZh": "杭州市萧山区人民路77号",
+      "desc": "Nằm ở quận Tiêu Sơn (Xiaoshan), bên kia sông Tiền Đường, khá xa Tây Hồ."
+    },
+    "jade": {
+      "name": "Chùa Phật Ngọc", "zh": "玉佛禅寺", "city": "shanghai",
+      "lat": 31.2432, "lng": 121.4405, "img": "jade",
+      "desc": "Ngôi chùa nổi tiếng trên đường Giang Ninh, phía tây Thượng Hải. Lưu giữ hai pho tượng Phật bằng ngọc trắng được thỉnh từ Miến Điện về."
+    },
+    "bund": {
+      "name": "Bến Thượng Hải", "zh": "外滩", "city": "shanghai",
+      "lat": 31.2380, "lng": 121.4861, "img": "bund",
+      "desc": "Dãy công trình kiến trúc châu Âu trăm năm tuổi chạy dọc sông Hoàng Phố. Bên kia sông là tháp truyền hình Đông Phương Minh Châu (ngắm từ xa, không lên tháp)."
+    },
+    "citygod": {
+      "name": "Miếu Thành Hoàng", "zh": "上海城隍庙", "city": "shanghai",
+      "lat": 31.2278, "lng": 121.4881, "img": "citygod",
+      "desc": "Miếu thờ các vị thành hoàng của Thượng Hải giữa khu phố cổ, cạnh vườn Dự Viên. Xung quanh là khu chợ, quán ăn và hàng lưu niệm rất nhộn nhịp."
+    },
+    "nanjing": {
+      "name": "Phố đi bộ Nam Kinh", "zh": "南京路步行街", "city": "shanghai",
+      "lat": 31.2357, "lng": 121.4790, "img": "nanjing",
+      "desc": "Con phố mua sắm sầm uất bậc nhất Thượng Hải, dài hơn 5 km. Trung tâm thương mại, hàng truyền thống, ăn uống; tối lên đèn rất đẹp. Thời gian tự do."
+    },
+    "huangpu": {
+      "name": "Du thuyền sông Hoàng Phố", "zh": "黄浦江游船", "city": "shanghai",
+      "lat": 31.2412, "lng": 121.4915, "img": "huangpu",
+      "desc": "Ngắm hai bờ sông về đêm: một bên Bến Thượng Hải cổ kính, một bên khu Lục Gia Chủy với nhà chọc trời rực đèn. Chi phí tự túc."
+    },
+    "sh_hotel": {
+      "name": "Khách sạn tại Thượng Hải", "city": "shanghai", "img": "skyline",
+      "hotel": true, "pending": true,
+      "desc": "Country Inn & Suites by Radisson / Shanghai Jing'an Di'ers Hotel hoặc tương đương. Tên chính xác sẽ cập nhật sau."
+    },
+    "lujiazui": {
+      "name": "Lục Gia Chủy", "zh": "陆家嘴", "city": "shanghai",
+      "lat": 31.2397, "lng": 121.4998, "img": "pearl",
+      "desc": "Khu tài chính bên bờ đông sông Hoàng Phố. Chụp hình bên ngoài ba biểu tượng: tháp Đông Phương Minh Châu, Tháp Thượng Hải (632 m – cao nhất Trung Quốc) và Tháp Kim Mậu."
+    },
+    "xintiandi": {
+      "name": "Tân Thiên Địa", "zh": "新天地", "city": "shanghai",
+      "lat": 31.2196, "lng": 121.4745, "img": "xintiandi",
+      "desc": "Dãy nhà cổ kiểu \"thạch khố môn\" được cải tạo thành khu nhà hàng, cà phê, cửa hàng thời trang – nơi cũ và mới đan xen. Tự do tham quan."
+    },
+    "outlet": {
+      "name": "Outlet mua sắm", "city": "shanghai", "img": "skyline",
+      "desc": "Tự do mua sắm hàng hiệu giảm giá. Địa điểm cụ thể theo hướng dẫn viên."
+    },
+    "disney": {
+      "name": "Disneyland Thượng Hải", "zh": "上海迪士尼乐园", "city": "shanghai",
+      "lat": 31.1440, "lng": 121.6570,
+      "desc": "Lựa chọn tự túc (giá tham khảo 3.000.000đ): trò chơi, show diễn, diễu hành, pháo hoa buổi tối. Tự túc ăn trong công viên."
+    },
+    "banquet": {
+      "name": "Yến tiệc Cung đình Thượng Hải", "city": "shanghai",
+      "desc": "Lựa chọn tự túc (giá tham khảo 3,5 – 4 triệu đồng): bữa tiệc theo phong cách ngự thiện cung đình, có biểu diễn truyền thống. Cần đặt vé trước."
+    }
+  },
+
+  "days": [
+    { "n": 1, "date": "2026-12-24", "title": "TP.HCM → Thượng Hải → Ô Trấn", "meals": "Ăn 3 bữa", "img": "wuzhen", "night": "wuzhen_hotel" },
+    { "n": 2, "date": "2026-12-25", "title": "Ô Trấn → Hàng Châu", "meals": "Ăn 3 bữa", "img": "westlake", "night": "hz_hotel" },
+    { "n": 3, "date": "2026-12-26", "title": "Hàng Châu → Thượng Hải", "meals": "Ăn 3 bữa", "img": "bund", "night": "sh_hotel" },
+    { "n": 4, "date": "2026-12-27", "title": "Thượng Hải – ngày tự do", "meals": "Ăn sáng", "img": "skyline", "night": "sh_hotel" },
+    { "n": 5, "date": "2026-12-28", "title": "Thượng Hải → TP.HCM", "meals": "Ăn 3 bữa", "img": "pearl" }
+  ],
+
+  "segments": [
+    {
+      "id": "d1-airport", "day": 1, "kind": "meet", "slot": "Tối 23/12",
+      "start": "2026-12-23T22:00", "end": "2026-12-24T01:25", "tz": "vn",
+      "title": "Tập trung tại sân bay Tân Sơn Nhất",
+      "note": "Trưởng đoàn đón và làm thủ tục check-in. Giờ hẹn chính xác theo thông báo của trưởng đoàn.",
+      "places": ["sgn"]
+    },
+    {
+      "id": "d1-flight", "day": 1, "kind": "flight", "slot": "Chuyến bay", "exact": true,
+      "start": "2026-12-24T01:25", "end": "2026-12-24T05:30",
+      "timeText": "00:25 (giờ VN) → 05:30 (giờ TQ)",
+      "title": "Bay HO1328 TP.HCM → Thượng Hải",
+      "note": "Bay khoảng 4 tiếng. Nhớ khai báo nhập cảnh online trước khi đến (theo hướng dẫn của công ty tour).",
+      "route": ["sgn", "pvg"], "places": ["pvg"]
+    },
+    {
+      "id": "d1-arrive", "day": 1, "kind": "meal", "slot": "Sáng sớm",
+      "start": "2026-12-24T05:30", "end": "2026-12-24T08:00",
+      "title": "Nhập cảnh & ăn sáng",
+      "note": "Làm thủ tục nhập cảnh tại sân bay Phố Đông, sau đó cả đoàn dùng bữa sáng.",
+      "places": ["pvg"]
+    },
+    {
+      "id": "d1-bus", "day": 1, "kind": "bus", "slot": "Sáng",
+      "start": "2026-12-24T08:00", "end": "2026-12-24T11:00",
+      "title": "Đi xe từ Thượng Hải về Ô Trấn",
+      "note": "Khoảng 2–3 tiếng đi xe. Tranh thủ nghỉ ngơi sau chuyến bay đêm.",
+      "route": ["pvg", "wuzhen"], "places": ["wuzhen"]
+    },
+    {
+      "id": "d1-lunch", "day": 1, "kind": "meal", "slot": "Trưa",
+      "start": "2026-12-24T11:00", "end": "2026-12-24T13:30",
+      "title": "Ăn trưa tại Ô Trấn", "places": ["wuzhen"]
+    },
+    {
+      "id": "d1-wuzhen", "day": 1, "kind": "visit", "slot": "Chiều",
+      "start": "2026-12-24T13:30", "end": "2026-12-24T18:00",
+      "title": "Tham quan cổ trấn Ô Trấn", "places": ["wuzhen"]
+    },
+    {
+      "id": "d1-evening", "day": 1, "kind": "meal", "slot": "Tối",
+      "start": "2026-12-24T18:00", "end": "2026-12-24T22:00",
+      "title": "Ăn tối, nhận phòng, tự do dạo Ô Trấn về đêm",
+      "note": "Ô Trấn về đêm lên đèn rất đẹp – nhớ mặc ấm.",
+      "places": ["wuzhen_hotel"]
+    },
+    {
+      "id": "d1-night", "day": 1, "kind": "hotel", "slot": "Đêm",
+      "start": "2026-12-24T22:00", "end": "2026-12-25T06:00",
+      "title": "Nghỉ đêm tại Ô Trấn", "places": ["wuzhen_hotel"]
+    },
+
+    {
+      "id": "d2-breakfast", "day": 2, "kind": "meal", "slot": "Sáng sớm",
+      "start": "2026-12-25T06:00", "end": "2026-12-25T08:00",
+      "title": "Ăn sáng tại khách sạn, trả phòng", "places": ["wuzhen_hotel"]
+    },
+    {
+      "id": "d2-qingshan", "day": 2, "kind": "bus", "slot": "Sáng",
+      "start": "2026-12-25T08:00", "end": "2026-12-25T11:00",
+      "title": "Đi xe về Hàng Châu, tham quan Hồ Thanh Sơn",
+      "route": ["wuzhen", "qingshan"], "places": ["qingshan"]
+    },
+    {
+      "id": "d2-lunch", "day": 2, "kind": "meal", "slot": "Trưa",
+      "start": "2026-12-25T11:00", "end": "2026-12-25T13:30",
+      "title": "Ăn trưa tại Hàng Châu", "places": ["westlake"],
+      "route": ["qingshan", "westlake"]
+    },
+    {
+      "id": "d2-westlake", "day": 2, "kind": "visit", "slot": "Chiều",
+      "start": "2026-12-25T13:30", "end": "2026-12-25T18:00",
+      "title": "Tây Hồ · Miếu Nhạc Phi · Thanh Hà Phường",
+      "note": "Thứ tự tham quan có thể thay đổi theo hướng dẫn viên. Du thuyền Tây Hồ là tùy chọn, tự túc.",
+      "places": ["westlake", "yuefei", "qinghefang"]
+    },
+    {
+      "id": "d2-evening", "day": 2, "kind": "meal", "slot": "Tối",
+      "start": "2026-12-25T18:00", "end": "2026-12-25T22:00",
+      "title": "Ăn tối, về khách sạn nghỉ ngơi",
+      "note": "Buổi tối có show Tống Thành (tự túc) – đoàn mình không đi.",
+      "places": ["hz_hotel"], "extra": ["songcheng"]
+    },
+    {
+      "id": "d2-night", "day": 2, "kind": "hotel", "slot": "Đêm",
+      "start": "2026-12-25T22:00", "end": "2026-12-26T06:00",
+      "title": "Nghỉ đêm tại Hàng Châu", "places": ["hz_hotel"]
+    },
+
+    {
+      "id": "d3-breakfast", "day": 3, "kind": "meal", "slot": "Sáng sớm",
+      "start": "2026-12-26T06:00", "end": "2026-12-26T08:00",
+      "title": "Ăn sáng, trả phòng", "places": ["hz_hotel"]
+    },
+    {
+      "id": "d3-bus", "day": 3, "kind": "bus", "slot": "Sáng",
+      "start": "2026-12-26T08:00", "end": "2026-12-26T11:00",
+      "title": "Đi xe từ Hàng Châu về Thượng Hải",
+      "note": "Khoảng 2,5–3 tiếng đi xe.",
+      "route": ["hz_hotel", "jade"], "places": ["jade"]
+    },
+    {
+      "id": "d3-jade", "day": 3, "kind": "visit", "slot": "Trưa",
+      "start": "2026-12-26T11:00", "end": "2026-12-26T13:30",
+      "title": "Chùa Phật Ngọc & ăn trưa", "places": ["jade"]
+    },
+    {
+      "id": "d3-afternoon", "day": 3, "kind": "visit", "slot": "Chiều",
+      "start": "2026-12-26T13:30", "end": "2026-12-26T18:00",
+      "title": "Bến Thượng Hải · Miếu Thành Hoàng · Phố Nam Kinh",
+      "note": "Phố đi bộ Nam Kinh là thời gian tự do mua sắm – nhớ giờ và điểm hẹn tập trung.",
+      "places": ["bund", "citygod", "nanjing"]
+    },
+    {
+      "id": "d3-evening", "day": 3, "kind": "meal", "slot": "Tối",
+      "start": "2026-12-26T18:00", "end": "2026-12-26T22:00",
+      "title": "Ăn tối · du thuyền sông Hoàng Phố (tùy chọn)",
+      "note": "Du thuyền là tự túc, có thể đăng ký. Sau đó về khách sạn nhận phòng.",
+      "places": ["huangpu", "sh_hotel"]
+    },
+    {
+      "id": "d3-night", "day": 3, "kind": "hotel", "slot": "Đêm",
+      "start": "2026-12-26T22:00", "end": "2026-12-27T06:00",
+      "title": "Nghỉ đêm tại Thượng Hải", "places": ["sh_hotel"]
+    },
+
+    {
+      "id": "d4-breakfast", "day": 4, "kind": "meal", "slot": "Sáng sớm",
+      "start": "2026-12-27T06:00", "end": "2026-12-27T09:00",
+      "title": "Ăn sáng tại khách sạn", "places": ["sh_hotel"]
+    },
+    {
+      "id": "d4-free", "day": 4, "kind": "free", "slot": "Cả ngày",
+      "start": "2026-12-27T09:00", "end": "2026-12-27T22:00",
+      "title": "Ngày tự do – lịch trình sẽ cập nhật",
+      "note": "Chưa chốt kế hoạch. Có thể tự do mua sắm hoặc chọn một trong hai chương trình tự túc bên dưới.",
+      "places": [], "extra": ["disney", "banquet"]
+    },
+    {
+      "id": "d4-night", "day": 4, "kind": "hotel", "slot": "Đêm",
+      "start": "2026-12-27T22:00", "end": "2026-12-28T06:00",
+      "title": "Nghỉ đêm tại Thượng Hải", "places": ["sh_hotel"]
+    },
+
+    {
+      "id": "d5-breakfast", "day": 5, "kind": "meal", "slot": "Sáng sớm",
+      "start": "2026-12-28T06:00", "end": "2026-12-28T08:30",
+      "title": "Ăn sáng, trả phòng",
+      "note": "Kiểm tra kỹ hành lý, hộ chiếu trước khi rời phòng.",
+      "places": ["sh_hotel"]
+    },
+    {
+      "id": "d5-morning", "day": 5, "kind": "visit", "slot": "Sáng",
+      "start": "2026-12-28T08:30", "end": "2026-12-28T11:30",
+      "title": "Lục Gia Chủy · Tân Thiên Địa",
+      "places": ["lujiazui", "xintiandi"]
+    },
+    {
+      "id": "d5-lunch", "day": 5, "kind": "meal", "slot": "Trưa",
+      "start": "2026-12-28T11:30", "end": "2026-12-28T13:30",
+      "title": "Ăn trưa", "places": ["xintiandi"]
+    },
+    {
+      "id": "d5-outlet", "day": 5, "kind": "free", "slot": "Chiều",
+      "start": "2026-12-28T13:30", "end": "2026-12-28T16:30",
+      "title": "Tự do mua sắm tại Outlet", "places": ["outlet"]
+    },
+    {
+      "id": "d5-airport", "day": 5, "kind": "bus", "slot": "Chiều tối",
+      "start": "2026-12-28T16:30", "end": "2026-12-28T19:55",
+      "title": "Ăn tối, ra sân bay Phố Đông làm thủ tục",
+      "route": ["xintiandi", "pvg"], "places": ["pvg"]
+    },
+    {
+      "id": "d5-flight", "day": 5, "kind": "flight", "slot": "Chuyến bay", "exact": true,
+      "start": "2026-12-28T19:55", "end": "2026-12-29T00:25",
+      "timeText": "19:55 (giờ TQ) → 23:25 (giờ VN)",
+      "title": "Bay HO1327 Thượng Hải → TP.HCM",
+      "note": "Đến Tân Sơn Nhất khoảng 23:25 giờ VN. Hướng dẫn viên chia tay đoàn.",
+      "route": ["pvg", "sgn"], "places": ["sgn"]
+    }
+  ],
+
+  "phrases": [
+    { "zh": "请送我到这个酒店。", "vi": "Làm ơn chở tôi đến khách sạn này." },
+    { "zh": "我跟旅游团走散了，请帮我打电话给导游。", "vi": "Tôi bị lạc đoàn, làm ơn gọi điện giúp tôi cho hướng dẫn viên." },
+    { "zh": "我是越南游客，不会说中文。", "vi": "Tôi là khách du lịch Việt Nam, không biết nói tiếng Trung." }
+  ]
+}
