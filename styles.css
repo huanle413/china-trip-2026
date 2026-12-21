@@ -72,6 +72,7 @@ button{font:inherit;color:inherit}
 #map{position:absolute;inset:0}
 body.map-small{--mapH:20vh}
 .leaflet-container{font-family:inherit;background:#e9e4da}
+.tiles{filter:saturate(.7) contrast(.95) brightness(1.03)}
 .inset{position:absolute;z-index:500;left:10px;bottom:10px;width:120px;height:96px;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.25);background:#dfe6ea;pointer-events:none}
 #inset{position:absolute;inset:0}
 .inset-label{position:absolute;z-index:600;left:6px;top:4px;font-size:11px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.8);padding:0 5px;border-radius:6px}

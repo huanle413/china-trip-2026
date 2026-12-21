@@ -22,6 +22,6 @@ Thêm `?t=` vào cuối link, ví dụ `.../?t=2026-12-25T15:00` để xem trang
 
 ## Kỹ thuật
 
-HTML/CSS/JS tĩnh, không cần build. Bản đồ Leaflet (đóng gói sẵn trong `vendor/`) với nền bản đồ CARTO/OpenStreetMap.
+HTML/CSS/JS tĩnh, không cần build. Bản đồ Leaflet (đóng gói sẵn trong `vendor/`) với nền bản đồ OpenStreetMap.
 Font Be Vietnam Pro tự host. Có service worker để mở lại khi mạng chập chờn.
 Ảnh minh họa từ Wikimedia Commons (CC BY / CC BY-SA), danh sách tác giả ở cuối trang.

@@ -2,7 +2,7 @@
    - itinerary.json: luôn lấy bản mới nhất từ mạng, mất mạng thì dùng bản đã lưu.
    - Các file của trang: dùng bản đã lưu, đồng thời cập nhật ngầm.
    - Ảnh & nền bản đồ: lưu lại sau lần xem đầu tiên. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = "shell-" + VERSION;
 const RUNTIME = "runtime-" + VERSION;
 const ASSETS = [
@@ -47,7 +47,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  if (/basemaps\.cartocdn\.com|upload\.wikimedia\.org/.test(url.host)) {
+  if (/tile\.openstreetmap\.org|upload\.wikimedia\.org/.test(url.host)) {
     e.respondWith(caches.open(RUNTIME).then(async (c) => {
       const hit = await c.match(req);
       const net = fetch(req).then((res) => { c.put(req, res.clone()); trimRuntime(600); return res; }).catch(() => hit);

@@ -7,9 +7,9 @@
   var WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
   var WD_SHORT = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
   var KIND_ICO = { meet: "🧳", flight: "✈️", bus: "🚌", meal: "🍜", visit: "📍", hotel: "🛏️", free: "🛍️" };
-  var TILE = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-  var TILE_INSET = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png";
-  var TILE_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/">CARTO</a>';
+  var TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  var TILE_INSET = TILE;
+  var TILE_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
   /* ---------- thời gian ---------- */
   var params = new URLSearchParams(location.search);
@@ -199,7 +199,7 @@
       "<p>Chuyến bay: " + esc(D.trip.flights) + "</p>" +
       "<p>Giờ trên trang là <b>giờ Trung Quốc</b> (nhanh hơn Việt Nam 1 tiếng) và chỉ là <b>dự kiến theo buổi</b>. Thứ tự tham quan có thể thay đổi theo hướng dẫn viên.</p>" +
       "<p>Cập nhật lần cuối: " + esc(D.updated) + "</p>" +
-      '<div class="credits">Ảnh minh họa: Wikimedia Commons (giấy phép CC BY / CC BY-SA, bấm vào tên ảnh để xem tác giả): ' + credits + ". Bản đồ: © OpenStreetMap, © CARTO.</div>";
+      '<div class="credits">Ảnh minh họa: Wikimedia Commons (giấy phép CC BY / CC BY-SA, bấm vào tên ảnh để xem tác giả): ' + credits + ". Bản đồ: © OpenStreetMap contributors.</div>";
     var call = $("btnCall"); call.href = "tel:" + L.phone;
   }
 
@@ -252,13 +252,13 @@
 
   function initMap() {
     map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 3, maxZoom: 18, zoomSnap: 0.25 });
-    L.tileLayer(TILE, { subdomains: "abcd", maxZoom: 19, attribution: TILE_ATTR, detectRetina: true }).addTo(map);
+    L.tileLayer(TILE, { maxZoom: 19, attribution: TILE_ATTR, className: "tiles" }).addTo(map);
     L.control.zoom({ position: "bottomright" }).addTo(map);
     map.attributionControl.setPrefix(false);
     map.setView([30.9, 120.8], 7);
 
     inset = L.map("inset", { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, zoomSnap: 0 });
-    L.tileLayer(TILE_INSET, { subdomains: "abcd" }).addTo(inset);
+    L.tileLayer(TILE_INSET, { className: "tiles" }).addTo(inset);
     var big = window.matchMedia("(min-width: 960px)").matches;
     inset.setView([33.5, 106], big ? 2.15 : 1.75);
     insetRect = L.rectangle(map.getBounds(), { color: "#9e2a2b", weight: 2, fillOpacity: 0.15, interactive: false }).addTo(inset);
