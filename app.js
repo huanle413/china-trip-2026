@@ -8,13 +8,15 @@
   var WD_SHORT = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
   var KIND = { meet: "Tập trung", flight: "Chuyến bay", bus: "Di chuyển", meal: "Ăn uống", visit: "Tham quan", hotel: "Nghỉ đêm", free: "Tự do" };
   var VEHICLE = { flight: "✈️", bus: "🚌", meal: "🚌" };
-  var GL_STYLE = "https://tiles.openfreemap.org/styles/positron";
+  var GL_STYLE = "https://tiles.openfreemap.org/styles/liberty"; // màu giống Google Maps: đất sáng, công viên xanh, nước xanh dương
   var GL_ATTR = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
   // Dự phòng khi máy không chạy được bản đồ vector: bản đồ ảnh Esri, tên địa danh bằng chữ Latin/tiếng Anh
   var RASTER = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
   var RASTER_ATTR = "Bản đồ © Esri, HERE, Garmin, © OpenStreetMap";
-  // Tên trên bản đồ: ưu tiên tiếng Việt, rồi tiếng Anh, rồi phiên âm Latin – không hiện chữ Hán
-  var NAME_EXPR = ["coalesce", ["get", "name:vi"], ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ["get", "name_int"], ["get", "name"]];
+  // Tên trên bản đồ: ưu tiên tiếng Việt, rồi tiếng Anh, rồi phiên âm Latin. KHÔNG BAO GIỜ hiện chữ Hán:
+  // chỗ nào không có tên Latin thì để trống.
+  var NAME_EXPR = ["coalesce", ["get", "name:vi"], ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ""];
+  var ROUTE_BLUE = "#1a73e8", ROUTE_BLUE_DARK = "#1558b0", ROUTE_GREY = "#9aa0a6";
   var FLOWER = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="6" r="3.6"/><circle cx="17.2" cy="9" r="3.6"/><circle cx="17.2" cy="15" r="3.6"/><circle cx="12" cy="18" r="3.6"/><circle cx="6.8" cy="15" r="3.6"/><circle cx="6.8" cy="9" r="3.6"/></g><circle cx="12" cy="12" r="2.6" fill="#f1d58e"/></svg>';
   var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 5v7H5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
@@ -263,49 +265,47 @@
   /* ---------- bản đồ ---------- */
   var map, inset, insetRect, insetDot, markers = {}, routeLines = [], vehicle = null, focused = null;
 
+  // Sửa style bản đồ TRƯỚC khi vẽ, để không bao giờ lóe lên chữ Hán
+  function transformStyle(style, noLabels) {
+    (style.layers || []).forEach(function (l) {
+      if (l.type !== "symbol") return;
+      l.layout = l.layout || {}; l.paint = l.paint || {};
+      if (noLabels) { l.layout.visibility = "none"; return; }
+      var tf = l.layout["text-field"];
+      if (tf && JSON.stringify(tf).indexOf("name") >= 0) l.layout["text-field"] = NAME_EXPR;
+      if (tf) {
+        l.paint["text-halo-color"] = "#ffffff";
+        l.paint["text-halo-width"] = 1.6;
+        // chữ to hơn cho người lớn tuổi dễ đọc
+        var id = l.id;
+        if (/city|capital/.test(id)) l.layout["text-size"] = ["interpolate", ["linear"], ["zoom"], 4, 13, 8, 17, 12, 20];
+        else if (/town|village|place|label_other/.test(id)) l.layout["text-size"] = ["interpolate", ["linear"], ["zoom"], 8, 13, 13, 16];
+        else if (/water/.test(id)) l.layout["text-size"] = 14;
+        else if (/highway-name|road|street|transportation_name/.test(id) && !/shield/.test(id)) l.layout["text-size"] = ["interpolate", ["linear"], ["zoom"], 12, 12, 16, 15];
+      }
+    });
+    return style;
+  }
   function webglOK() {
     try { var c = document.createElement("canvas"); return !!(window.maplibregl && L.maplibreGL && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
   }
-  function styleGL(gl, noLabels) {
-    var layers = (gl.getStyle() || {}).layers || [];
-    layers.forEach(function (l) {
-      try {
-        if (l.type === "symbol") {
-          if (noLabels || /poi/.test(l.id)) { gl.setLayoutProperty(l.id, "visibility", "none"); return; }
-          var tf = l.layout && l.layout["text-field"];
-          if (tf && JSON.stringify(tf).indexOf("name") >= 0) gl.setLayoutProperty(l.id, "text-field", NAME_EXPR);
-          var isPlace = /place|city|town|country|state|village|label_other|capital/.test(l.id);
-          gl.setPaintProperty(l.id, "text-color", isPlace ? "#3b1d18" : "#5a4036");
-          gl.setPaintProperty(l.id, "text-halo-color", "#f7efdd");
-          gl.setPaintProperty(l.id, "text-halo-width", 1.6);
-          // chữ to hơn cho người lớn tuổi dễ đọc
-          if (/city|capital/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", ["interpolate", ["linear"], ["zoom"], 4, 13, 8, 17, 12, 20]);
-          else if (/town|village|place|label_other/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", ["interpolate", ["linear"], ["zoom"], 8, 12.5, 13, 16]);
-          else if (/water/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", 14);
-          else if (/highway|road|street|transportation/.test(l.id)) gl.setLayoutProperty(l.id, "text-size", ["interpolate", ["linear"], ["zoom"], 12, 12, 16, 15]);
-        } else if (l.type === "background") gl.setPaintProperty(l.id, "background-color", "#f3ead6");
-        else if (l.type === "fill" && /water/.test(l.id)) gl.setPaintProperty(l.id, "fill-color", "#c9d8d2");
-        else if (l.type === "line" && /waterway/.test(l.id)) gl.setPaintProperty(l.id, "line-color", "#b9cdc6");
-        else if (l.type === "fill" && /park|landcover|wood|grass|forest/.test(l.id)) gl.setPaintProperty(l.id, "fill-color", "#e4e2c4");
-        else if (l.type === "line" && /motorway|trunk/.test(l.id) && !/casing/.test(l.id)) gl.setPaintProperty(l.id, "line-color", "#ecd8a6");
-      } catch (e) { /* bỏ qua lớp không hỗ trợ */ }
-    });
+  var styleCache = null;
+  function getStyle() {
+    if (!styleCache) styleCache = fetch(GL_STYLE).then(function (r) { if (!r.ok) throw new Error("style"); return r.json(); });
+    return styleCache.then(function (s) { return JSON.parse(JSON.stringify(s)); });
   }
   function baseLayer(target, noLabels) {
-    if (webglOK()) {
-      try {
-        var gl = L.maplibreGL({ style: GL_STYLE, attribution: noLabels ? "" : GL_ATTR, interactive: false });
-        gl.addTo(target);
-        var m = gl.getMaplibreMap(), done = false, failed = false;
-        var apply = function () { if (done || !m.isStyleLoaded()) return; done = true; styleGL(m, noLabels); };
-        var fallback = function () { if (done || failed) return; failed = true; target.removeLayer(gl); rasterLayer(target, noLabels); };
-        m.on("load", apply); m.on("styledata", apply);
-        m.on("error", function () { if (!done) fallback(); });
-        setTimeout(fallback, 12000); // mạng chậm/không tải được bản đồ vector -> dùng bản đồ ảnh
-        return;
-      } catch (e) { /* chuyển sang bản đồ ảnh */ }
-    }
-    rasterLayer(target, noLabels);
+    if (!webglOK()) { rasterLayer(target, noLabels); return; }
+    var settled = false;
+    var timer = setTimeout(function () { if (!settled) { settled = true; rasterLayer(target, noLabels); } }, 10000);
+    getStyle().then(function (style) {
+      if (settled) return;
+      var gl = L.maplibreGL({ style: transformStyle(style, noLabels), attribution: noLabels ? "" : GL_ATTR, interactive: false });
+      gl.addTo(target);
+      var m = gl.getMaplibreMap();
+      m.on("load", function () { settled = true; clearTimeout(timer); });
+      m.on("error", function () { if (!settled) { settled = true; clearTimeout(timer); target.removeLayer(gl); rasterLayer(target, noLabels); } });
+    }).catch(function () { if (!settled) { settled = true; clearTimeout(timer); rasterLayer(target, noLabels); } });
   }
   function rasterLayer(target, noLabels) {
     L.tileLayer(RASTER, { maxZoom: 18, attribution: noLabels ? "" : RASTER_ATTR, className: "tiles" }).addTo(target);
@@ -321,7 +321,7 @@
     var big = window.matchMedia("(min-width: 960px)").matches;
     inset.setView([33.5, 106], big ? 2.1 : 1.7);
     baseLayer(inset, true);
-    insetRect = L.rectangle(map.getBounds(), { color: "#6d2823", weight: 2, fillOpacity: 0.15, interactive: false }).addTo(inset);
+    insetRect = L.rectangle(map.getBounds(), { color: "#6a1e2c", weight: 2, fillOpacity: 0.15, interactive: false }).addTo(inset);
     insetDot = L.marker(map.getCenter(), { icon: L.divIcon({ className: "", html: '<div class="ins-dot"></div>', iconSize: [0, 0] }), interactive: false }).addTo(inset);
     map.on("move zoom", syncInset);
   }
@@ -338,14 +338,14 @@
     segs.forEach(function (s) { s.extra.forEach(function (id) { extraIds[id] = 1; }); });
     segs.forEach(function (s) {
       var pts = routePts(s); if (!pts) return;
-      var casing = L.polyline(pts, { color: "#f7efdd", weight: 9, opacity: 0.9, interactive: false, lineJoin: "round" }).addTo(map);
-      var line = L.polyline(pts, { color: "#8b7d6b", weight: 4, opacity: 0.85, dashArray: "2 9", lineCap: "round", interactive: false }).addTo(map);
+      var casing = L.polyline(pts, { color: "#ffffff", weight: 7, opacity: 0.9, interactive: false, lineJoin: "round", lineCap: "round" }).addTo(map);
+      var line = L.polyline(pts, { color: ROUTE_GREY, weight: 3.5, opacity: 0.9, dashArray: "1 7", lineCap: "round", lineJoin: "round", interactive: false }).addTo(map);
       routeLines.push({ seg: s, casing: casing, line: line, pts: pts });
     });
     Object.keys(places).forEach(function (id) {
       var p = places[id];
       if (!p.ll || p.cityOnly || id === "wuzhen_hotel") return;
-      var m = L.marker(p.ll, { icon: L.divIcon({ className: "pin" + (extraIds[id] ? " extra" : ""), html: '<span class="dot"></span><span class="lbl">' + esc(p.name) + "</span>", iconSize: null }), keyboard: false, riseOnHover: true });
+      var m = L.marker(p.ll, { icon: L.divIcon({ className: "pin" + (extraIds[id] ? " extra" : ""), html: '<span class="dot"></span><span class="drop"></span><span class="lbl">' + esc(p.name) + "</span>", iconSize: null }), keyboard: false, riseOnHover: true });
       m.on("click", function () { var s = segs.find(function (x) { return x.places.indexOf(id) >= 0 || x.extra.indexOf(id) >= 0; }); if (s) scrollToSeg(s.i, true); });
       m.addTo(map); markers[id] = m;
     });
@@ -384,17 +384,26 @@
       el.classList.toggle("past", !isNow && !!pastIds[id] && !futIds[id]);
       markers[id].setZIndexOffset(isNow ? 1000 : (isFocus ? 500 : 0));
     });
+    // Tuyến đang đi hoặc đang xem: tô xanh dương đậm như chỉ đường Google Maps; các tuyến khác màu xám
+    var hiSeg = (typeof focused === "number" && segs[focused] && segs[focused].route) ? segs[focused] : (cur && cur.route ? cur : null);
     routeLines.forEach(function (r) {
-      var stt = segStatus(r.seg, t), isFocus = focused === r.seg.i;
-      var style = stt === "now" ? { color: "#6d2823", weight: 6, opacity: 1, dashArray: null }
-        : stt === "past" ? { color: "#a9857a", weight: 4, opacity: 0.8, dashArray: null }
-          : { color: isFocus ? "#6d2823" : "#8b7d6b", weight: isFocus ? 5 : 4, opacity: isFocus ? 0.95 : 0.7, dashArray: isFocus ? "10 8" : "2 9" };
-      if (isFocus && stt === "past") { style.color = "#8a3a30"; style.weight = 5; style.opacity = 1; }
-      r.line.setStyle(style);
-      r.casing.setStyle({ weight: style.weight + 5 });
-      var path = r.line.getElement && r.line.getElement();
-      if (path) path.classList.toggle("route-live", stt === "now");
-      if (isFocus || stt === "now") { r.casing.bringToFront(); r.line.bringToFront(); }
+      var stt = segStatus(r.seg, t), hi = hiSeg === r.seg, fl = r.seg.kind === "flight";
+      if (hi) {
+        r.casing.setStyle(fl ? { opacity: 0 } : { color: ROUTE_BLUE_DARK, weight: 11, opacity: 1 });
+        r.line.setStyle(fl ? { color: ROUTE_BLUE, weight: 4, opacity: 1, dashArray: "2 9" } : { color: ROUTE_BLUE, weight: 7, opacity: 1, dashArray: null });
+        r.casing.bringToFront(); r.line.bringToFront();
+      } else {
+        r.casing.setStyle({ color: "#ffffff", weight: 7, opacity: fl ? 0 : 0.9 });
+        r.line.setStyle(stt === "past" ? { color: "#8e949a", weight: 3.5, opacity: 0.9, dashArray: fl ? "2 9" : null }
+          : { color: "#aab0b6", weight: 3.5, opacity: 0.9, dashArray: "1 7" });
+      }
+    });
+    Object.keys(markers).forEach(function (id) {
+      var el = markers[id].getElement(); if (!el) return;
+      var isO = !!hiSeg && hiSeg.route[0] === id, isD = !!hiSeg && hiSeg.route[1] === id;
+      el.classList.toggle("origin", isO && !isD);
+      el.classList.toggle("dest", isD);
+      if (isO || isD) markers[id].setZIndexOffset(1500);
     });
     var rl = cur && routeLines.find(function (r) { return r.seg === cur; });
     if (rl) {
@@ -431,7 +440,7 @@
       var b = L.latLngBounds(lls);
       instant ? map.fitBounds(b, opts) : map.flyToBounds(b, opts);
     }
-    if (s.route) setCaption((s.kind === "flight" ? "Bay: " : "Đi xe: ") + placeName(s.route[0]) + " → " + placeName(s.route[1]));
+    if (s.route) { var rr = D.routes[routeKey(s)]; setCaption((s.kind === "flight" ? "✈️ " : "🚌 ") + placeName(s.route[0]) + " → " + placeName(s.route[1]) + (rr && rr.km ? " · " + rr.km + " km" : "")); }
     else {
       var cities = [];
       s.places.forEach(function (id) { var n = cityName(id); if (n && cities.indexOf(n) < 0) cities.push(n); });
@@ -563,6 +572,9 @@
     boot(txt);
   });
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    // Khi có bản trang mới, tự tải lại một lần để mọi người luôn thấy giao diện mới nhất
+    var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").then(function (reg) { reg.update(); }).catch(function () {}); });
   }
 })();

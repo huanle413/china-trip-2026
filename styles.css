@@ -31,8 +31,8 @@
   --cream:#f7efdd;
   --cream-2:#efe3c8;
   --cream-3:#e8d9b8;
-  --ox:#6d2823;          /* đỏ rượu */
-  --ox-2:#8a3a30;
+  --ox:#6a1e2c;          /* đỏ đô (màu áo thun mẫu) */
+  --ox-2:#84313f;
   --ink:#3b1d18;
   --ink-2:#64453b;
   --muted:#957b6a;
@@ -76,37 +76,42 @@ em{font-style:italic}
 .clock-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
 
 /* ---------- map ---------- */
-.mapwrap{position:fixed;z-index:20;top:var(--top);left:0;right:0;height:var(--mapH);background:#efe7d4;border-bottom:1px solid var(--line);transition:height .3s ease}
-#map{position:absolute;inset:0;background:#efe7d4}
+.mapwrap{position:fixed;z-index:20;top:var(--top);left:0;right:0;height:var(--mapH);background:#f8f4f0;border-bottom:1px solid var(--line);transition:height .3s ease}
+#map{position:absolute;inset:0;background:#f8f4f0}
 body.map-small{--mapH:20vh}
-.leaflet-container{font-family:var(--sans);background:#efe7d4}
-.leaflet-control-zoom a{border-radius:0!important;color:var(--ink)!important}
-.leaflet-bar{border-radius:0!important;border:1px solid var(--line)!important;box-shadow:none!important}
-.leaflet-control-attribution{font-size:10px;background:rgba(247,239,221,.85)!important}
-.tiles{filter:sepia(.18) saturate(.85)}
-.inset{position:absolute;z-index:500;left:10px;bottom:10px;width:92px;height:72px;overflow:hidden;border:2px solid var(--cream);outline:1px solid var(--line);background:#e9e0cc;pointer-events:none}
+/* Bản đồ: giao diện kiểu Google Maps – nền sáng, nút trắng bo góc, đổ bóng nhẹ */
+.leaflet-container{font-family:var(--sans);background:#f8f4f0}
+.leaflet-control-zoom a{color:#3c4043!important;width:36px!important;height:36px!important;line-height:36px!important;font-size:20px!important}
+.leaflet-bar{border-radius:8px!important;border:0!important;box-shadow:0 1px 4px rgba(0,0,0,.3)!important;overflow:hidden}
+.leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.8)!important}
+.inset{position:absolute;z-index:500;left:10px;bottom:10px;width:92px;height:72px;overflow:hidden;border:2px solid #fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.3);background:#aad3df;pointer-events:none}
 #inset{position:absolute;inset:0}
-.inset-label{position:absolute;z-index:600;left:0;top:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);background:var(--ox);padding:1px 6px}
+.inset-label{position:absolute;z-index:600;left:4px;top:4px;font-size:10px;font-weight:700;color:#3c4043;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:4px}
 .map-tools{position:absolute;z-index:500;top:10px;right:10px;display:flex;gap:6px}
-.map-btn{border:1px solid var(--line);background:var(--cream);padding:7px 12px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.map-btn{border:0;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);padding:8px 12px;font-size:14px;font-weight:600;color:#3c4043;cursor:pointer}
 .map-btn.icon{width:36px;padding:0;display:grid;place-items:center}
 body.map-small #btnMapSize svg{transform:rotate(180deg)}
 .map-caption{position:absolute;z-index:500;left:10px;right:168px;top:10px;pointer-events:none;display:flex}
-.map-caption span{background:var(--ink);color:var(--cream);font-size:14px;font-weight:600;padding:6px 11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-caption span{background:#fff;color:#202124;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:14px;font-weight:600;padding:7px 12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* điểm trên bản đồ */
 .pin{position:relative;width:0;height:0}
-.pin .dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:3px solid var(--ox)}
-.pin.past .dot{border-color:var(--muted);background:var(--cream-2)}
-.pin.extra .dot{border-style:dashed;border-color:var(--muted)}
-.pin.focus .dot{left:-10px;top:-10px;width:20px;height:20px;background:var(--ox);border-color:var(--cream)}
-.pin.now .dot{left:-11px;top:-11px;width:22px;height:22px;background:var(--ox);border-color:var(--mustard)}
-.pin.now .dot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--ox);animation:pulse 1.8s ease-out infinite}
-.pin .lbl{display:none;position:absolute;left:14px;top:-15px;white-space:nowrap;background:var(--cream);color:var(--ox);font-size:13.5px;font-weight:700;padding:3px 8px;border:1px solid var(--ox)}
-.pin.focus .lbl,.pin.now .lbl{display:block}
-.pin.now .lbl{background:var(--ox);color:var(--cream)}
-.vehicle{width:34px;height:34px;border-radius:50%;background:var(--cream);border:2px solid var(--ox);display:grid;place-items:center;font-size:18px;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(59,29,24,.35)}
-.ins-dot{width:10px;height:10px;border-radius:50%;background:var(--ox);border:2px solid var(--cream);transform:translate(-50%,-50%)}
-.route-live{stroke-dasharray:10 14;animation:ants 1.2s linear infinite}
+.pin .dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ox);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pin.past .dot{border-color:#9aa0a6}
+.pin.extra .dot{border-style:dashed;border-color:#9aa0a6}
+.pin .drop{display:none;position:absolute;left:-15px;top:-40px;width:30px;height:30px;background:var(--ox);border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:-1px 2px 5px rgba(0,0,0,.35)}
+.pin .drop::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
+.pin.focus .dot,.pin.now .dot,.pin.dest .dot{display:none}
+.pin.focus .drop,.pin.now .drop,.pin.dest .drop{display:block}
+.pin.now::after{content:"";position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:3px solid var(--ox);animation:pulse 1.8s ease-out infinite}
+.pin.origin .dot{display:block;left:-10px;top:-10px;width:20px;height:20px;background:#fff;border:5px solid #3c4043}
+.pin.origin .drop{display:none}
+.pin .lbl{display:none;position:absolute;left:18px;top:-44px;white-space:nowrap;background:#fff;color:#202124;font-size:14px;font-weight:700;padding:4px 9px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pin.origin .lbl{top:-15px;left:16px}
+.pin.focus .lbl,.pin.now .lbl,.pin.origin .lbl,.pin.dest .lbl{display:block}
+.pin.now .lbl{background:var(--ox);color:#fff}
+.vehicle{width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1a73e8;display:grid;place-items:center;font-size:18px;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ins-dot{width:10px;height:10px;border-radius:50%;background:var(--ox);border:2px solid #fff;transform:translate(-50%,-50%)}
 @keyframes ants{to{stroke-dashoffset:-24}}
 @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 
@@ -269,7 +274,7 @@ body.map-small #btnMapSize svg{transform:rotate(180deg)}
   .days{top:var(--top)}
   .bottombar{right:auto;width:var(--feedW)}
   .inset{width:180px;height:140px;left:16px;bottom:16px}
-  .map-caption{left:16px;top:16px;right:220px}
+  .map-caption{left:16px;top:16px;right:180px}
   .map-tools{top:16px;right:16px}
   #btnMapSize{display:none}
   body.map-small{--mapH:0px}
@@ -291,5 +296,5 @@ body.map-small #btnMapSize svg{transform:rotate(180deg)}
 }
 @media (prefers-reduced-motion: reduce){
   .hero-img,.band-track{animation:none}
-  .pin.now .dot::after,.eyebrow .live::after,.route-live{animation:none}
+  .pin.now::after,.eyebrow .live::after{animation:none}
 }
