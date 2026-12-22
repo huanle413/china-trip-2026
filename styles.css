@@ -390,3 +390,6 @@ body.top-hidden .masthead{transform:translateY(-100%)}
 }
 @media (max-width:359px){ .wm-title{font-size:18px} .wm-sub{font-size:9.5px} }
 @media (min-width:960px){ body.top-hidden{--topE:var(--top)} body.top-hidden .masthead{transform:none} }
+
+/* Bản đồ nhỏ "Trung Quốc": chỉ hiện ở cỡ Lớn trên điện thoại, cỡ Vừa thì ẩn cho đỡ che */
+@media (max-width:959px){ body:not(.map-lg) .inset{display:none} }
