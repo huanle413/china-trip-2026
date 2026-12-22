@@ -219,8 +219,7 @@
       '<p class="mono">Chuyến bay</p><p>' + esc(D.trip.flights) + "</p>" +
       "<p>Giờ trên trang là <b>giờ Trung Quốc</b> (nhanh hơn Việt Nam 1 tiếng) và chỉ là dự kiến theo buổi. Thứ tự tham quan có thể thay đổi theo hướng dẫn viên.</p>" +
       '<p class="mono" style="margin-top:14px">Cập nhật ' + esc(D.updated) + "</p>" +
-      '<hr class="rule"><div class="credits">Ảnh minh họa: Wikimedia Commons (CC BY / CC BY-SA).<br>Bản đồ: OpenFreeMap, © OpenStreetMap contributors. Tuyến đường: OSRM.</div>';
-    $("btnCall").href = "tel:" + L0.phone;
+      '<hr class="rule"><div class="credits">Ảnh minh họa: Wikimedia Commons (CC BY / CC BY-SA).<br>Bản đồ: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors (dự phòng: Esri). Tuyến đường: OSRM.</div>';
   }
 
   /* ---------- cập nhật mỗi 15 giây ---------- */
@@ -308,8 +307,7 @@
     L.tileLayer(RASTER, { maxZoom: 18, attribution: noLabels ? "" : RASTER_ATTR, className: "tiles" }).addTo(target);
   }
   function initMap() {
-    map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 3, maxZoom: 17, zoomSnap: 0.25 });
-    map.attributionControl.setPrefix(false);
+    map = L.map("map", { zoomControl: false, attributionControl: false, minZoom: 3, maxZoom: 17, zoomSnap: 0.25 });
     map.setView([30.9, 120.8], 7);
     baseLayer(map, false);
     L.control.zoom({ position: "bottomright" }).addTo(map);
@@ -527,21 +525,48 @@
     h += '<div class="vi">' + esc(p.name) + (p.address ? " · " + esc(p.address) : "") + (p.pending ? " · <b>Chưa có tên chính xác – hỏi trưởng đoàn</b>" : "") + "</div>";
     return h + "</div>";
   }
-  function openDriver() {
-    var t = now(), tn = tonightHotel(t), L0 = D.trip.leader, h = "";
+  function fmtPhone(ph) { return ph.replace(/^\+84(\d{3})(\d{3})(\d{3})$/, "+84 $1 $2 $3"); }
+  function openSheet(title, html) {
+    $("sheetTitle").textContent = title;
+    $("sheetBody").innerHTML = html;
+    var dlg = $("sheet"); dlg.scrollTop = 0;
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  }
+  // Tab "Giao tiếp": khách sạn tối nay + các nhóm câu nói, bấm vào nhóm nào thì xổ ra nhóm đó
+  function openTalk() {
+    var t = now(), tn = tonightHotel(t), h = "";
     h += tn ? hotelBlock(tn, true) : '<div class="hotel-big"><span class="mono">Hôm nay</span><div class="zh-name">今天回越南</div><div class="vi">Hôm nay về nước – liên hệ trưởng đoàn nếu cần.</div></div>';
-    h += '<p class="sec-h mono">Câu nói hữu ích</p>';
-    D.phrases.forEach(function (ph) { h += '<div class="phrase"><div class="z">' + esc(ph.zh) + '</div><div class="v">' + esc(ph.vi) + "</div></div>"; });
-    h += '<a class="guide-call" href="tel:' + esc(L0.phone) + '"><div class="who">导游 · ' + esc(L0.role) + " " + esc(L0.name) + '</div><div class="num">' + esc(L0.phone.replace(/^\+84(\d{3})(\d{3})(\d{3})$/, "+84 $1 $2 $3")) + "</div></a>";
+    h += '<p class="sec-h mono">Câu giao tiếp theo tình huống · bấm để mở</p>';
+    (D.phraseGroups || []).forEach(function (g) {
+      h += '<details class="pg"><summary><span>' + esc(g.title) + '</span><span class="pg-n">' + g.items.length + " câu</span></summary>";
+      g.items.forEach(function (ph) {
+        h += '<div class="phrase"><div class="z">' + esc(ph.zh) + "</div>" + (ph.py ? '<div class="py">' + esc(ph.py) + "</div>" : "") + '<div class="v">' + esc(ph.vi) + "</div></div>";
+      });
+      h += "</details>";
+    });
     var others = hotelsInOrder().filter(function (id) { return id !== tn; });
-    if (others.length) { h += '<p class="sec-h mono">Các khách sạn khác trong tour</p>'; others.forEach(function (id) { h += hotelBlock(id, false); }); }
-    $("driverBody").innerHTML = h;
-    var dlg = $("driver"); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    if (others.length) { h += '<details class="pg"><summary><span>Các khách sạn khác trong tour</span></summary>'; others.forEach(function (id) { h += hotelBlock(id, false); }); h += "</details>"; }
+    openSheet("Đưa màn hình này cho tài xế hoặc người địa phương", h);
+    // chỉ mở một nhóm một lúc cho gọn
+    document.querySelectorAll("#sheetBody details.pg").forEach(function (d) {
+      d.addEventListener("toggle", function () { if (d.open) document.querySelectorAll("#sheetBody details.pg").forEach(function (o) { if (o !== d) o.open = false; }); });
+    });
+  }
+  // Tab "Liên hệ": chỉ gọi khi bấm vào ô số điện thoại
+  function openContact() {
+    var L0 = D.trip.leader, C = D.company || {}, h = "";
+    h += '<div class="contact-card"><span class="mono">Công ty du lịch</span><div class="c-name">' + esc(C.name || "") + "</div>" + (C.program ? '<div class="c-sub">' + esc(C.program) + "</div>" : "") + "</div>";
+    if (C.phone) h += '<a class="call-block" href="tel:' + esc(C.phone) + '"><span class="mono">Tổng đài công ty · bấm để gọi</span><span class="num">' + esc(C.phoneDisplay || C.phone) + "</span></a>";
+    h += '<div class="contact-card"><span class="mono">' + esc(L0.role) + '</span><div class="c-name">' + esc(L0.name) + "</div></div>";
+    h += '<a class="call-block" href="tel:' + esc(L0.phone) + '"><span class="mono">Số điện thoại · bấm để gọi</span><span class="num">' + esc(L0.phoneDisplay || fmtPhone(L0.phone)) + '</span><span class="hint">Gọi từ Trung Quốc: ' + esc(fmtPhone(L0.phone)) + "</span></a>";
+    h += '<p class="sec-h mono">Số khẩn cấp tại Trung Quốc</p>';
+    h += '<div class="sos"><a href="tel:110"><b>110</b><span>Cảnh sát</span></a><a href="tel:120"><b>120</b><span>Cấp cứu</span></a><a href="tel:119"><b>119</b><span>Cứu hỏa</span></a></div>';
+    openSheet("Liên hệ", h);
   }
 
   /* ---------- cỡ bản đồ: Lớn / Vừa / Nhỏ / Ẩn ---------- */
   function setMapSize(size, save) {
-    ["lg", "sm", "off"].forEach(function (k) { document.body.classList.toggle("map-" + k, size === k); });
+    ["lg", "off"].forEach(function (k) { document.body.classList.toggle("map-" + k, size === k); });
     $("btnShowMap").hidden = size !== "off";
     document.querySelectorAll("#sizeMenu > button[data-size]").forEach(function (b) { b.classList.toggle("on", b.dataset.size === size); });
     if (save) { try { localStorage.setItem("mapSize", size); } catch (e) {} }
@@ -549,7 +574,7 @@
   }
   function closeSizeMenu() { $("sizeMenu").hidden = true; $("btnMapSize").setAttribute("aria-expanded", "false"); }
   function initMapSize() {
-    var saved = "md"; try { saved = localStorage.getItem("mapSize") || "md"; } catch (e) {}
+    var saved = "md"; try { saved = localStorage.getItem("mapSize") || "md"; if (saved === "sm") saved = "md"; } catch (e) {}
     setMapSize(saved, false);
     $("btnMapSize").addEventListener("click", function (e) {
       e.stopPropagation();
@@ -568,19 +593,26 @@
 
   /* ---------- khởi động ---------- */
   function load(cb) { fetch("itinerary.json", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(cb).catch(function () { cb(null); }); }
+  function syncTop() {
+    var h = document.querySelector(".masthead").offsetHeight;
+    if (h) document.documentElement.style.setProperty("--top", h + "px");
+  }
   function boot(txt) {
+    syncTop();
     RAW = txt; prepare(JSON.parse(txt));
     if (fake) { var bar = $("demo"); bar.hidden = false; document.body.classList.add("demo-on"); bar.innerHTML = "Xem thử lúc " + esc(params.get("t").replace("T", " ")) + ' (giờ TQ) · <a href="' + location.pathname + '">Về giờ thật</a>'; }
     renderBand(); renderTimeline(); initMap(); buildMapLayers(); bindRows(); tick();
     requestAnimationFrame(function () { goNow(false); });
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", function () { map.invalidateSize(); });
-    $("btnNow").addEventListener("click", function () { goNow(true); });
+    window.addEventListener("resize", function () { syncTop(); map.invalidateSize(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { syncTop(); map.invalidateSize(); });
+    $("btnNow").addEventListener("click", function () { var d = $("sheet"); if (d.open) { d.close ? d.close() : d.removeAttribute("open"); } goNow(true); });
     $("toTop").addEventListener("click", function (e) { e.preventDefault(); programmatic = Date.now() + 1500; window.scrollTo({ top: 0, behavior: "smooth" }); });
     $("btnOverview").addEventListener("click", showOverview);
     initMapSize();
-    $("btnDriver").addEventListener("click", openDriver);
-    $("driverClose").addEventListener("click", function () { var d = $("driver"); d.close ? d.close() : d.removeAttribute("open"); });
+    $("btnTalk").addEventListener("click", openTalk);
+    $("btnContact").addEventListener("click", openContact);
+    $("sheetClose").addEventListener("click", function () { var d = $("sheet"); d.close ? d.close() : d.removeAttribute("open"); });
     $("nowbox").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) scrollToSeg(+b.dataset.go, true); });
     setInterval(tick, 15000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { tick(); refresh(); } });

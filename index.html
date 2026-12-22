@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#6a1e2c">
   <meta name="description" content="Lịch trình tour Trung Quốc: Thượng Hải – Ô Trấn – Hàng Châu, 24–28/12/2026">
@@ -14,14 +14,14 @@
   <meta name="apple-mobile-web-app-title" content="Tour TQ">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <div id="demo" class="demo" hidden></div>
 
   <header class="masthead">
     <a class="wordmark" href="#" id="toTop" aria-label="Lên đầu trang">
-      <span class="wm-title">Tour <em>Trung Quốc.</em></span>
+      <span class="wm-title">Tour <em>Trung Quốc</em></span>
       <span class="wm-sub">Thượng Hải · Ô Trấn · Hàng Châu</span>
     </a>
     <div class="clock" aria-live="polite">
@@ -44,7 +44,6 @@
       <div class="size-menu" id="sizeMenu" hidden>
         <button type="button" data-size="lg">Lớn</button>
         <button type="button" data-size="md">Vừa</button>
-        <button type="button" data-size="sm">Nhỏ</button>
         <button type="button" data-size="off" class="danger">Ẩn bản đồ</button>
       </div>
     </div>
@@ -76,24 +75,24 @@
   </main>
 
   <nav class="bottombar" aria-label="Thao tác nhanh">
-    <button type="button" class="bb-btn primary" id="btnNow">Bây giờ</button>
-    <button type="button" class="bb-btn" id="btnDriver">Đưa tài xế</button>
-    <a class="bb-btn" id="btnCall" href="#">Trưởng đoàn</a>
+    <button type="button" class="bb-btn primary" id="btnNow">Lịch trình</button>
+    <button type="button" class="bb-btn" id="btnTalk">Giao tiếp</button>
+    <button type="button" class="bb-btn" id="btnContact">Liên hệ</button>
   </nav>
 
   <button type="button" class="show-map" id="btnShowMap" hidden>Hiện bản đồ</button>
 
-  <dialog id="driver" class="driver">
+  <dialog id="sheet" class="driver">
     <div class="driver-head">
-      <p>Đưa màn hình này cho tài xế hoặc người địa phương</p>
-      <button type="button" class="close" id="driverClose">Đóng ✕</button>
+      <p id="sheetTitle"></p>
+      <button type="button" class="close" id="sheetClose">Đóng ✕</button>
     </div>
-    <div id="driverBody"></div>
+    <div id="sheetBody"></div>
   </dialog>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/maplibre/maplibre-gl.js"></script>
   <script src="vendor/maplibre/leaflet-maplibre-gl.js"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

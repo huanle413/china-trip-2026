@@ -742,20 +742,6 @@
       ]
     }
   ],
-  "phrases": [
-    {
-      "zh": "请送我到这个酒店。",
-      "vi": "Làm ơn chở tôi đến khách sạn này."
-    },
-    {
-      "zh": "我跟旅游团走散了，请帮我打电话给导游。",
-      "vi": "Tôi bị lạc đoàn, làm ơn gọi điện giúp tôi cho hướng dẫn viên."
-    },
-    {
-      "zh": "我是越南游客，不会说中文。",
-      "vi": "Tôi là khách du lịch Việt Nam, không biết nói tiếng Trung."
-    }
-  ],
   "routes": {
     "_ghi_chu": "Tuyến đường xe đi (lấy từ OpenStreetMap/OSRM). Khóa = 'điểm đi-điểm đến'.",
     "pvg-wuzhen": {
@@ -782,5 +768,263 @@
       "km": 18,
       "pts": [[30.24512, 120.15195], [30.2443, 120.15391], [30.24332, 120.15319], [30.23975, 120.15362], [30.23563, 120.15131], [30.23392, 120.15468], [30.23201, 120.15486], [30.23053, 120.15596], [30.22818, 120.16243], [30.22779, 120.16582], [30.2219, 120.1671], [30.19858, 120.18189], [30.18868, 120.18399], [30.18109, 120.18383], [30.17553, 120.18299], [30.17474, 120.18343], [30.17584, 120.19302], [30.17464, 120.2069], [30.17504, 120.21778], [30.17307, 120.22595], [30.17215, 120.24385], [30.17019, 120.25145], [30.17093, 120.25587], [30.17031, 120.25782], [30.16723, 120.2589], [30.1673, 120.26771], [30.1665, 120.26775]]
     }
-  }
+  },
+  "company": {
+    "name": "Top China",
+    "program": "Thượng Hải – Hàng Châu, ngủ 1 đêm Ô Trấn (No shop)",
+    "phone": "",
+    "phoneDisplay": ""
+  },
+  "phraseGroups": [
+    {
+      "title": "Đi taxi · đưa tài xế",
+      "items": [
+        {
+          "zh": "请送我到这个酒店。",
+          "py": "Qǐng sòng wǒ dào zhège jiǔdiàn.",
+          "vi": "Làm ơn chở tôi đến khách sạn này."
+        },
+        {
+          "zh": "请送我到这个地址。",
+          "py": "Qǐng sòng wǒ dào zhège dìzhǐ.",
+          "vi": "Làm ơn chở tôi đến địa chỉ này."
+        },
+        {
+          "zh": "我要去浦东机场。",
+          "py": "Wǒ yào qù Pǔdōng jīchǎng.",
+          "vi": "Tôi muốn đến sân bay Phố Đông."
+        },
+        {
+          "zh": "到这里多少钱？",
+          "py": "Dào zhèlǐ duōshao qián?",
+          "vi": "Đi đến đây bao nhiêu tiền?"
+        },
+        {
+          "zh": "请打表。",
+          "py": "Qǐng dǎ biǎo.",
+          "vi": "Làm ơn bật đồng hồ tính tiền."
+        },
+        {
+          "zh": "请在这里停车。",
+          "py": "Qǐng zài zhèlǐ tíngchē.",
+          "vi": "Làm ơn dừng xe ở đây."
+        }
+      ]
+    },
+    {
+      "title": "Mua sắm · trả tiền",
+      "items": [
+        {
+          "zh": "这个多少钱？",
+          "py": "Zhège duōshao qián?",
+          "vi": "Cái này bao nhiêu tiền?"
+        },
+        {
+          "zh": "太贵了，便宜一点可以吗？",
+          "py": "Tài guì le, piányi yìdiǎn kěyǐ ma?",
+          "vi": "Đắt quá, bớt một chút được không?"
+        },
+        {
+          "zh": "我要这个。",
+          "py": "Wǒ yào zhège.",
+          "vi": "Tôi lấy cái này."
+        },
+        {
+          "zh": "有大一点的吗？",
+          "py": "Yǒu dà yìdiǎn de ma?",
+          "vi": "Có cỡ lớn hơn không?"
+        },
+        {
+          "zh": "可以刷卡吗？",
+          "py": "Kěyǐ shuākǎ ma?",
+          "vi": "Trả bằng thẻ được không?"
+        },
+        {
+          "zh": "可以用支付宝或微信支付吗？",
+          "py": "Kěyǐ yòng Zhīfùbǎo huò Wēixìn zhīfù ma?",
+          "vi": "Trả bằng Alipay hoặc WeChat Pay được không?"
+        },
+        {
+          "zh": "可以付现金吗？",
+          "py": "Kěyǐ fù xiànjīn ma?",
+          "vi": "Trả tiền mặt được không?"
+        },
+        {
+          "zh": "我只是看看，谢谢。",
+          "py": "Wǒ zhǐshì kànkan, xièxie.",
+          "vi": "Tôi chỉ xem thôi, cảm ơn."
+        }
+      ]
+    },
+    {
+      "title": "Nhà hàng · đặt bàn",
+      "items": [
+        {
+          "zh": "我想订位。",
+          "py": "Wǒ xiǎng dìngwèi.",
+          "vi": "Tôi muốn đặt bàn."
+        },
+        {
+          "zh": "我们一共四个人。",
+          "py": "Wǒmen yígòng sì ge rén.",
+          "vi": "Chúng tôi có 4 người."
+        },
+        {
+          "zh": "请给我菜单。",
+          "py": "Qǐng gěi wǒ càidān.",
+          "vi": "Cho tôi xem thực đơn."
+        },
+        {
+          "zh": "这个是什么？",
+          "py": "Zhège shì shénme?",
+          "vi": "Món này là gì?"
+        },
+        {
+          "zh": "不要辣。",
+          "py": "Bú yào là.",
+          "vi": "Đừng cho cay."
+        },
+        {
+          "zh": "请给我一杯热水。",
+          "py": "Qǐng gěi wǒ yì bēi rè shuǐ.",
+          "vi": "Cho tôi một ly nước nóng."
+        },
+        {
+          "zh": "请结账。",
+          "py": "Qǐng jiézhàng.",
+          "vi": "Làm ơn tính tiền."
+        }
+      ]
+    },
+    {
+      "title": "Mua vé · tham quan",
+      "items": [
+        {
+          "zh": "我要买两张票。",
+          "py": "Wǒ yào mǎi liǎng zhāng piào.",
+          "vi": "Tôi muốn mua 2 vé."
+        },
+        {
+          "zh": "老人有优惠吗？",
+          "py": "Lǎorén yǒu yōuhuì ma?",
+          "vi": "Người cao tuổi có được giảm giá không?"
+        },
+        {
+          "zh": "入口在哪里？",
+          "py": "Rùkǒu zài nǎlǐ?",
+          "vi": "Lối vào ở đâu?"
+        },
+        {
+          "zh": "出口在哪里？",
+          "py": "Chūkǒu zài nǎlǐ?",
+          "vi": "Lối ra ở đâu?"
+        },
+        {
+          "zh": "几点关门？",
+          "py": "Jǐ diǎn guānmén?",
+          "vi": "Mấy giờ đóng cửa?"
+        },
+        {
+          "zh": "可以帮我们拍照吗？",
+          "py": "Kěyǐ bāng wǒmen pāizhào ma?",
+          "vi": "Chụp hình giúp chúng tôi được không?"
+        }
+      ]
+    },
+    {
+      "title": "Hỏi đường · đi lại",
+      "items": [
+        {
+          "zh": "洗手间在哪里？",
+          "py": "Xǐshǒujiān zài nǎlǐ?",
+          "vi": "Nhà vệ sinh ở đâu?"
+        },
+        {
+          "zh": "地铁站在哪里？",
+          "py": "Dìtiězhàn zài nǎlǐ?",
+          "vi": "Ga tàu điện ngầm ở đâu?"
+        },
+        {
+          "zh": "我迷路了。",
+          "py": "Wǒ mílù le.",
+          "vi": "Tôi bị lạc đường."
+        },
+        {
+          "zh": "请帮我指路。",
+          "py": "Qǐng bāng wǒ zhǐ lù.",
+          "vi": "Làm ơn chỉ đường giúp tôi."
+        },
+        {
+          "zh": "远吗？",
+          "py": "Yuǎn ma?",
+          "vi": "Có xa không?"
+        }
+      ]
+    },
+    {
+      "title": "Khẩn cấp",
+      "items": [
+        {
+          "zh": "我跟旅游团走散了，请帮我打电话给导游。",
+          "py": "Wǒ gēn lǚyóutuán zǒusàn le, qǐng bāng wǒ dǎ diànhuà gěi dǎoyóu.",
+          "vi": "Tôi bị lạc đoàn, làm ơn gọi điện giúp tôi cho hướng dẫn viên."
+        },
+        {
+          "zh": "我是越南游客，不会说中文。",
+          "py": "Wǒ shì Yuènán yóukè, bú huì shuō Zhōngwén.",
+          "vi": "Tôi là khách du lịch Việt Nam, không biết nói tiếng Trung."
+        },
+        {
+          "zh": "我不舒服。",
+          "py": "Wǒ bù shūfu.",
+          "vi": "Tôi thấy không khỏe."
+        },
+        {
+          "zh": "药店在哪里？",
+          "py": "Yàodiàn zài nǎlǐ?",
+          "vi": "Hiệu thuốc ở đâu?"
+        },
+        {
+          "zh": "请帮我叫救护车。",
+          "py": "Qǐng bāng wǒ jiào jiùhùchē.",
+          "vi": "Làm ơn gọi xe cấp cứu giúp tôi."
+        },
+        {
+          "zh": "我的护照丢了。",
+          "py": "Wǒ de hùzhào diū le.",
+          "vi": "Tôi bị mất hộ chiếu."
+        }
+      ]
+    },
+    {
+      "title": "Câu cơ bản",
+      "items": [
+        {
+          "zh": "你好。",
+          "py": "Nǐ hǎo.",
+          "vi": "Xin chào."
+        },
+        {
+          "zh": "谢谢。",
+          "py": "Xièxie.",
+          "vi": "Cảm ơn."
+        },
+        {
+          "zh": "对不起。",
+          "py": "Duìbuqǐ.",
+          "vi": "Xin lỗi."
+        },
+        {
+          "zh": "不要，谢谢。",
+          "py": "Bú yào, xièxie.",
+          "vi": "Không cần, cảm ơn."
+        },
+        {
+          "zh": "请再说一遍。",
+          "py": "Qǐng zài shuō yí biàn.",
+          "vi": "Làm ơn nói lại lần nữa."
+        }
+      ]
+    }
+  ]
 }
