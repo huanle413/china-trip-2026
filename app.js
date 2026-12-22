@@ -341,7 +341,7 @@
     });
     Object.keys(places).forEach(function (id) {
       var p = places[id];
-      if (!p.ll || p.cityOnly || id === "wuzhen_hotel") return;
+      if (!p.ll || p.cityOnly) return;
       var m = L.marker(p.ll, { icon: L.divIcon({ className: "pin" + (extraIds[id] ? " extra" : ""), html: '<span class="dot"></span><span class="drop"></span><span class="lbl">' + esc(p.name) + "</span>", iconSize: null }), keyboard: false, riseOnHover: true });
       m.on("click", function () { var s = segs.find(function (x) { return x.places.indexOf(id) >= 0 || x.extra.indexOf(id) >= 0; }); if (s) scrollToSeg(s.i, true); });
       m.addTo(map); markers[id] = m;
@@ -374,8 +374,8 @@
     Object.keys(markers).forEach(function (id) {
       var el = markers[id].getElement(); if (!el) return;
       var w = id === "wuzhen";
-      var isNow = cur && (cur.places.indexOf(id) >= 0 || (w && cur.places.indexOf("wuzhen_hotel") >= 0));
-      var isFocus = !!focusIds[id] || (w && focusIds.wuzhen_hotel);
+      var isNow = cur && (cur.places.indexOf(id) >= 0);
+      var isFocus = !!focusIds[id];
       el.classList.toggle("now", !!isNow);
       el.classList.toggle("focus", !!isFocus);
       el.classList.toggle("past", !isNow && !!pastIds[id] && !futIds[id]);
@@ -524,7 +524,10 @@
   function tonightHotel(t) {
     if (state(t).phase === "before") return days[0].night;
     var hs = segs.filter(function (s) { return s.kind === "hotel" && s.t1 > t; });
-    return hs.length ? hs[0].places[0] : null;
+    if (hs.length) return hs[0].places[0];
+    // sáng ngày về: vẫn hiện khách sạn đêm qua cho tới khi trả phòng (khoảng 3 tiếng)
+    var past = segs.filter(function (s) { return s.kind === "hotel" && s.t1 <= t && t - s.t1 < 3 * HOUR; });
+    return past.length ? past[past.length - 1].places[0] : null;
   }
   function hotelBlock(id, big) {
     var p = places[id]; if (!p) return "";
