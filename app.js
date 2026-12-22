@@ -461,7 +461,17 @@
     var desktop = window.matchMedia("(min-width: 960px)").matches;
     return desktop ? 76 + window.innerHeight * 0.28 : $("mapwrap").getBoundingClientRect().bottom + 110;
   }
+  var lastY = 0;
+  function autoHideTop() {
+    var y = window.scrollY, d = y - lastY;
+    if (Math.abs(d) < 6) return;
+    if (Date.now() < programmatic) { lastY = y; return; } // trang tự cuộn (nút Lịch trình…): không ẩn
+    if (d > 0 && y > 60) document.body.classList.add("top-hidden");   // vuốt xuống: ẩn thanh tiêu đề
+    else if (d < 0) document.body.classList.remove("top-hidden");      // vuốt lên: hiện lại
+    lastY = y;
+  }
   function onScroll() {
+    autoHideTop();
     if (Date.now() > programmatic) lastUserScroll = Date.now();
     if (raf) return;
     raf = requestAnimationFrame(function () {

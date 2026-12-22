@@ -67,7 +67,7 @@ em{font-style:italic}
 .clock-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
 
 /* ---------- map ---------- */
-.mapwrap{position:fixed;z-index:20;top:var(--top);left:0;right:0;height:var(--mapH);background:#f8f4f0;border-bottom:1px solid var(--line);transition:height .3s ease}
+.mapwrap{position:fixed;z-index:20;top:var(--topE);left:0;right:0;height:var(--mapH);background:#f8f4f0;border-bottom:1px solid var(--line);transition:height .3s ease,top .25s ease}
 #map{position:absolute;inset:0;background:#f8f4f0}
 body.map-lg{--mapH:55vh}
 body.map-off{--mapH:0px}
@@ -147,7 +147,7 @@ body.map-off .days{border-top:1px solid var(--line)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* day nav */
-.days{position:sticky;z-index:15;top:calc(var(--top) + var(--mapH));display:flex;gap:0;overflow-x:auto;background:var(--cream);border-bottom:1px solid var(--line);scrollbar-width:none;transition:top .3s ease}
+.days{position:sticky;z-index:15;top:calc(var(--topE) + var(--mapH));display:flex;gap:0;overflow-x:auto;background:var(--cream);border-bottom:1px solid var(--line);scrollbar-width:none;transition:top .3s ease}
 .days::-webkit-scrollbar{display:none}
 .day-chip{flex:1 0 auto;min-width:74px;border:0;border-right:1px solid var(--line);background:transparent;padding:10px 12px 9px;text-align:left;line-height:1.2;cursor:pointer;position:relative}
 .day-chip .mono{display:block;font-size:11px;color:var(--muted)}
@@ -261,9 +261,9 @@ body.map-off .days{border-top:1px solid var(--line)}
   .masthead{padding:8px 28px;min-height:76px}
   .wm-title{font-size:32px}
   .clock-time{font-size:34px}
-  .mapwrap{top:var(--top);bottom:0;left:var(--feedW);height:auto;border-left:1px solid var(--line);border-bottom:0}
+  .mapwrap{top:var(--topE);bottom:0;left:var(--feedW);height:auto;border-left:1px solid var(--line);border-bottom:0}
   .feed{width:var(--feedW);padding-top:var(--top)}
-  .days{top:var(--top)}
+  .days{top:var(--topE)}
   .bottombar{right:auto;width:var(--feedW)}
   .inset{width:180px;height:140px;left:16px;bottom:16px}
   .map-caption{left:16px;top:16px;right:180px}
@@ -370,3 +370,23 @@ details.pg .hotel-small{padding:14px 16px}
 .wordmark{flex:1 1 50%}
 .clock{flex:0 1 auto;max-width:50%;min-width:0}
 .clock-label,.clock-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* ---------- Thanh tiêu đề gọn 2 hàng + tự ẩn khi vuốt xuống ---------- */
+:root{--topE:var(--top)}
+body.top-hidden{--topE:0px}
+.masthead{transition:transform .25s ease}
+body.top-hidden .masthead{transform:translateY(-100%)}
+.clock-label{display:none}
+.clock-time{display:flex;align-items:baseline;gap:6px;line-height:1}
+.clock-time .tz{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.clock-meta{margin-top:3px}
+@media (max-width:959px){
+  .masthead{min-height:0;padding:7px 14px}
+  .wm-title{font-size:21px;letter-spacing:-.035em}
+  .wm-sub{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.05em;margin-top:2px}
+  .clock-time #clockTime{font-size:24px}
+  .clock-time{font-size:24px}
+  .clock-meta{font-size:10px;letter-spacing:.04em}
+}
+@media (max-width:359px){ .wm-title{font-size:18px} .wm-sub{font-size:9.5px} }
+@media (min-width:960px){ body.top-hidden{--topE:var(--top)} body.top-hidden .masthead{transform:none} }
