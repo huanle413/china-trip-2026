@@ -1,7 +1,7 @@
 /* Service worker: giúp mở lại trang khi mạng chập chờn.
    - File của trang và lịch trình: LUÔN lấy bản mới nhất từ mạng; chỉ khi mất mạng mới dùng bản đã lưu.
    - Ảnh & nền bản đồ: lưu lại sau lần xem đầu tiên. */
-const VERSION = "v5";
+const VERSION = "v6";
 const SHELL = "shell-" + VERSION;
 const RUNTIME = "runtime-" + VERSION;
 const ASSETS = [
@@ -12,10 +12,20 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+  // Cài ngay, không để một file lỗi làm hỏng việc cập nhật
+  self.skipWaiting();
+  e.waitUntil(caches.open(SHELL).then((c) => Promise.all(ASSETS.map((u) =>
+    fetch(new Request(u, { cache: "reload" })).then((r) => r.ok ? c.put(u, r) : null).catch(() => null)))));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== RUNTIME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== SHELL && k !== RUNTIME).map((k) => caches.delete(k)));
+    await self.clients.claim();
+    // Trang nào đang mở bản cũ thì tự tải lại sang bản mới
+    const wins = await self.clients.matchAll({ type: "window" });
+    wins.forEach((w) => { try { w.navigate(w.url); } catch (err) {} });
+  })());
 });
 
 async function trimRuntime(max) {
