@@ -540,11 +540,41 @@
     var dlg = $("driver"); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
+  /* ---------- cỡ bản đồ: Lớn / Vừa / Nhỏ / Ẩn ---------- */
+  function setMapSize(size, save) {
+    ["lg", "sm", "off"].forEach(function (k) { document.body.classList.toggle("map-" + k, size === k); });
+    $("btnShowMap").hidden = size !== "off";
+    document.querySelectorAll("#sizeMenu > button[data-size]").forEach(function (b) { b.classList.toggle("on", b.dataset.size === size); });
+    if (save) { try { localStorage.setItem("mapSize", size); } catch (e) {} }
+    setTimeout(function () { map.invalidateSize(); if (typeof focused === "number") focusSeg(focused, true); }, 330);
+  }
+  function closeSizeMenu() { $("sizeMenu").hidden = true; $("hideConfirm").hidden = true; $("sizeMenu").classList.remove("asking"); $("btnMapSize").setAttribute("aria-expanded", "false"); }
+  function initMapSize() {
+    var saved = "md"; try { saved = localStorage.getItem("mapSize") || "md"; } catch (e) {}
+    setMapSize(saved, false);
+    $("btnMapSize").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var m = $("sizeMenu"), open = m.hidden;
+      m.hidden = !open; $("hideConfirm").hidden = true; m.classList.remove("asking"); this.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll("#sizeMenu > button[data-size]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (b.dataset.size === "off") { $("hideConfirm").hidden = false; $("sizeMenu").classList.add("asking"); return; } // hỏi lại trước khi ẩn
+        setMapSize(b.dataset.size, true); closeSizeMenu();
+      });
+    });
+    $("hideYes").addEventListener("click", function (e) { e.stopPropagation(); setMapSize("off", true); closeSizeMenu(); });
+    $("hideNo").addEventListener("click", function (e) { e.stopPropagation(); closeSizeMenu(); });
+    $("btnShowMap").addEventListener("click", function () { setMapSize("md", true); });
+    document.addEventListener("click", function (e) { if (!e.target.closest("#sizeMenu") && !$("sizeMenu").hidden) closeSizeMenu(); });
+  }
+
   /* ---------- khởi động ---------- */
   function load(cb) { fetch("itinerary.json", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(cb).catch(function () { cb(null); }); }
   function boot(txt) {
     RAW = txt; prepare(JSON.parse(txt));
-    if (fake) { var bar = $("demo"); bar.hidden = false; bar.innerHTML = "Xem thử lúc " + esc(params.get("t").replace("T", " ")) + ' (giờ TQ) · <a href="' + location.pathname + '">Về giờ thật</a>'; }
+    if (fake) { var bar = $("demo"); bar.hidden = false; document.body.classList.add("demo-on"); bar.innerHTML = "Xem thử lúc " + esc(params.get("t").replace("T", " ")) + ' (giờ TQ) · <a href="' + location.pathname + '">Về giờ thật</a>'; }
     renderBand(); renderTimeline(); initMap(); buildMapLayers(); bindRows(); tick();
     requestAnimationFrame(function () { goNow(false); });
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -552,7 +582,7 @@
     $("btnNow").addEventListener("click", function () { goNow(true); });
     $("toTop").addEventListener("click", function (e) { e.preventDefault(); programmatic = Date.now() + 1500; window.scrollTo({ top: 0, behavior: "smooth" }); });
     $("btnOverview").addEventListener("click", showOverview);
-    $("btnMapSize").addEventListener("click", function () { document.body.classList.toggle("map-small"); setTimeout(function () { map.invalidateSize(); }, 320); });
+    initMapSize();
     $("btnDriver").addEventListener("click", openDriver);
     $("driverClose").addEventListener("click", function () { var d = $("driver"); d.close ? d.close() : d.removeAttribute("open"); });
     $("nowbox").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) scrollToSeg(+b.dataset.go, true); });

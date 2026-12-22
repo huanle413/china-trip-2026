@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Tour TQ">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <div id="demo" class="demo" hidden></div>
@@ -40,9 +40,17 @@
     <div class="map-caption" id="mapCaption"></div>
     <div class="map-tools">
       <button type="button" class="map-btn" id="btnOverview">Toàn tuyến</button>
-      <button type="button" class="map-btn icon" id="btnMapSize" aria-label="Thu nhỏ hoặc phóng to bản đồ">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      </button>
+      <button type="button" class="map-btn" id="btnMapSize" aria-haspopup="true" aria-expanded="false" aria-label="Chọn cỡ bản đồ">Cỡ ▾</button>
+      <div class="size-menu" id="sizeMenu" hidden>
+        <button type="button" data-size="lg">Lớn</button>
+        <button type="button" data-size="md">Vừa</button>
+        <button type="button" data-size="sm">Nhỏ</button>
+        <button type="button" data-size="off" class="danger">Ẩn bản đồ…</button>
+        <div class="confirm" id="hideConfirm" hidden>
+          <p>Ẩn bản đồ để đọc lịch trình rộng hơn?<br><small>Bấm “Hiện bản đồ” ở góc dưới để mở lại.</small></p>
+          <div class="confirm-btns"><button type="button" id="hideNo">Không</button><button type="button" id="hideYes" class="danger-fill">Ẩn</button></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -72,19 +80,12 @@
   </main>
 
   <nav class="bottombar" aria-label="Thao tác nhanh">
-    <button type="button" class="bb-btn primary" id="btnNow">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
-      <span>Bây giờ</span>
-    </button>
-    <button type="button" class="bb-btn" id="btnDriver">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V11l2-5h12l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".9" fill="currentColor"/><circle cx="16.5" cy="13" r=".9" fill="currentColor"/></svg>
-      <span>Đưa tài xế</span>
-    </button>
-    <a class="bb-btn" id="btnCall" href="#">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>
-      <span>Trưởng đoàn</span>
-    </a>
+    <button type="button" class="bb-btn primary" id="btnNow">Bây giờ</button>
+    <button type="button" class="bb-btn" id="btnDriver">Đưa tài xế</button>
+    <a class="bb-btn" id="btnCall" href="#">Trưởng đoàn</a>
   </nav>
+
+  <button type="button" class="show-map" id="btnShowMap" hidden>Hiện bản đồ</button>
 
   <dialog id="driver" class="driver">
     <div class="driver-head">
@@ -97,6 +98,6 @@
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/maplibre/maplibre-gl.js"></script>
   <script src="vendor/maplibre/leaflet-maplibre-gl.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
