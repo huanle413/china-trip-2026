@@ -15,9 +15,12 @@
   var RASTER_ATTR = "Bản đồ © Esri, HERE, Garmin, © OpenStreetMap";
   // Tên trên bản đồ: ưu tiên tiếng Việt, rồi tiếng Anh, rồi phiên âm Latin. KHÔNG BAO GIỜ hiện chữ Hán:
   // chỗ nào không có tên Latin thì để trống.
-  var NAME_EXPR = ["coalesce", ["get", "name:vi"], ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ""];
+  var NAME_EXPR = ["coalesce", ["get", "name:vi"], ["get", "name:en"],
+    ["case", ["all", ["has", "name:latin"], ["!=", ["get", "name:latin"], ["coalesce", ["get", "name:nonlatin"], ["get", "name"], ""]]], ["get", "name:latin"], ""]];
   var ROUTE_BLUE = "#1a73e8", ROUTE_BLUE_DARK = "#1558b0", ROUTE_GREY = "#9aa0a6";
   var FLOWER = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="6" r="3.6"/><circle cx="17.2" cy="9" r="3.6"/><circle cx="17.2" cy="15" r="3.6"/><circle cx="12" cy="18" r="3.6"/><circle cx="6.8" cy="15" r="3.6"/><circle cx="6.8" cy="9" r="3.6"/></g><circle cx="12" cy="12" r="2.6" fill="#f1d58e"/></svg>';
+  var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  var ICON_BED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>';
   var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 5v7H5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
   /* ---------- thời gian ---------- */
@@ -161,11 +164,11 @@
   function stopHtml(id, small) {
     var p = places[id]; if (!p) return "";
     var ph = p.img ? '<div class="ph" style="background-image:url(\'' + imgUrl(p.img, small ? 330 : 500) + '\')" role="img" aria-label="' + esc(p.name) + '"></div>'
-                   : '<div class="ph none" aria-hidden="true">' + (p.hotel ? "宿" : "旅") + "</div>";
+                   : '<div class="ph none" aria-hidden="true">' + (p.hotel ? ICON_BED : ICON_PIN) + "</div>";
     var h = '<div class="stop">' + ph + "<div>";
-    h += "<h4>" + esc(p.name) + (p.zh ? '<span class="zh">' + esc(p.zh) + "</span>" : "") + "</h4>";
+    h += "<h4>" + esc(p.name) + "</h4>";
     if (p.desc) h += "<p>" + esc(p.desc) + "</p>";
-    if (p.addressZh) h += '<div class="addr"><span class="zh">' + esc(p.addressZh) + "</span></div>";
+    if (p.address) h += '<div class="addr">' + esc(p.address) + "</div>";
     return h + "</div></div>";
   }
   function stopsFor(s) {
@@ -297,14 +300,13 @@
   function baseLayer(target, noLabels) {
     if (!webglOK()) { rasterLayer(target, noLabels); return; }
     var settled = false;
-    var timer = setTimeout(function () { if (!settled) { settled = true; rasterLayer(target, noLabels); } }, 10000);
+    var timer = setTimeout(function () { if (!settled) { settled = true; rasterLayer(target, noLabels); } }, 9000);
     getStyle().then(function (style) {
       if (settled) return;
+      settled = true; clearTimeout(timer);
       var gl = L.maplibreGL({ style: transformStyle(style, noLabels), attribution: noLabels ? "" : GL_ATTR, interactive: false });
       gl.addTo(target);
-      var m = gl.getMaplibreMap();
-      m.on("load", function () { settled = true; clearTimeout(timer); });
-      m.on("error", function () { if (!settled) { settled = true; clearTimeout(timer); target.removeLayer(gl); rasterLayer(target, noLabels); } });
+      if (!noLabels) window.__tripGL = gl.getMaplibreMap();
     }).catch(function () { if (!settled) { settled = true; clearTimeout(timer); rasterLayer(target, noLabels); } });
   }
   function rasterLayer(target, noLabels) {
