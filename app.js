@@ -209,12 +209,7 @@
     renderFooter();
   }
   function renderFooter() {
-    var L0 = D.trip.leader, used = {};
-    Object.keys(places).forEach(function (k) { if (places[k].img) used[places[k].img] = 1; });
-    days.forEach(function (d) { used[d.img] = 1; });
-    var credits = Object.keys(used).filter(function (k) { return D.images[k]; }).map(function (k) {
-      return '<a href="' + creditUrl(k) + '" target="_blank" rel="noopener">' + esc(D.images[k].file.replace(/_/g, " ")) + "</a>";
-    }).join(" · ");
+    var L0 = D.trip.leader;
     $("foot").innerHTML =
       '<p class="mono">Liên hệ / Khi cần</p>' +
       "<h2>Có gì cần, gọi <em>trưởng đoàn.</em></h2>" +
@@ -224,7 +219,7 @@
       '<p class="mono">Chuyến bay</p><p>' + esc(D.trip.flights) + "</p>" +
       "<p>Giờ trên trang là <b>giờ Trung Quốc</b> (nhanh hơn Việt Nam 1 tiếng) và chỉ là dự kiến theo buổi. Thứ tự tham quan có thể thay đổi theo hướng dẫn viên.</p>" +
       '<p class="mono" style="margin-top:14px">Cập nhật ' + esc(D.updated) + "</p>" +
-      '<hr class="rule"><div class="credits">Ảnh minh họa: Wikimedia Commons (CC BY / CC BY-SA, bấm tên ảnh để xem tác giả): ' + credits + ". Bản đồ: OpenFreeMap, © OpenStreetMap contributors. Tuyến đường: OSRM.</div>";
+      '<hr class="rule"><div class="credits">Ảnh minh họa: Wikimedia Commons (CC BY / CC BY-SA).<br>Bản đồ: OpenFreeMap, © OpenStreetMap contributors. Tuyến đường: OSRM.</div>';
     $("btnCall").href = "tel:" + L0.phone;
   }
 
@@ -327,7 +322,9 @@
     insetDot = L.marker(map.getCenter(), { icon: L.divIcon({ className: "", html: '<div class="ins-dot"></div>', iconSize: [0, 0] }), interactive: false }).addTo(inset);
     map.on("move zoom", syncInset);
   }
+  function mapVisible() { return !document.body.classList.contains("map-off") || window.matchMedia("(min-width: 960px)").matches; }
   function syncInset() {
+    if (!mapVisible()) return;
     var b = map.getBounds(); insetRect.setBounds(b); insetDot.setLatLng(map.getCenter());
     var small = (b.getEast() - b.getWest()) < 3;
     insetRect.setStyle({ opacity: small ? 0 : 1, fillOpacity: small ? 0 : 0.15 });
@@ -427,6 +424,7 @@
     if (chip) $("dayNav").scrollTo({ left: chip.offsetLeft - 20, behavior: "smooth" });
     updateMapStatus(state(now()), now());
 
+    if (!mapVisible()) return; // bản đồ đang ẩn: không di chuyển bản đồ
     var lls = [], pts = routePts(s);
     if (pts) lls = lls.concat(pts);
     s.places.forEach(function (id) { var p = places[id]; if (p && p.ll && !(pts && p.cityOnly)) lls.push(p.ll); });
@@ -452,6 +450,7 @@
   function showOverview() {
     focused = "ov";
     document.querySelectorAll(".row.focus").forEach(function (e) { e.classList.remove("focus"); });
+    if (!mapVisible()) return;
     var lls = Object.keys(places).map(function (k) { return places[k]; }).filter(function (p) { return p.ll && !p.cityOnly && p.id !== "sgn" && p.id !== "songcheng" && p.id !== "disney"; }).map(function (p) { return p.ll; });
     map.flyToBounds(L.latLngBounds(lls), { padding: [40, 40], duration: 0.9 });
     setCaption("Toàn tuyến: Thượng Hải → Ô Trấn → Hàng Châu → Thượng Hải");
@@ -546,26 +545,23 @@
     $("btnShowMap").hidden = size !== "off";
     document.querySelectorAll("#sizeMenu > button[data-size]").forEach(function (b) { b.classList.toggle("on", b.dataset.size === size); });
     if (save) { try { localStorage.setItem("mapSize", size); } catch (e) {} }
-    setTimeout(function () { map.invalidateSize(); if (typeof focused === "number") focusSeg(focused, true); }, 330);
+    setTimeout(function () { if (!mapVisible()) return; map.invalidateSize(); inset.invalidateSize(); if (typeof focused === "number") focusSeg(focused, true); else showOverview(); }, 330);
   }
-  function closeSizeMenu() { $("sizeMenu").hidden = true; $("hideConfirm").hidden = true; $("sizeMenu").classList.remove("asking"); $("btnMapSize").setAttribute("aria-expanded", "false"); }
+  function closeSizeMenu() { $("sizeMenu").hidden = true; $("btnMapSize").setAttribute("aria-expanded", "false"); }
   function initMapSize() {
     var saved = "md"; try { saved = localStorage.getItem("mapSize") || "md"; } catch (e) {}
     setMapSize(saved, false);
     $("btnMapSize").addEventListener("click", function (e) {
       e.stopPropagation();
       var m = $("sizeMenu"), open = m.hidden;
-      m.hidden = !open; $("hideConfirm").hidden = true; m.classList.remove("asking"); this.setAttribute("aria-expanded", String(open));
+      m.hidden = !open; this.setAttribute("aria-expanded", String(open));
     });
     document.querySelectorAll("#sizeMenu > button[data-size]").forEach(function (b) {
       b.addEventListener("click", function (e) {
         e.stopPropagation();
-        if (b.dataset.size === "off") { $("hideConfirm").hidden = false; $("sizeMenu").classList.add("asking"); return; } // hỏi lại trước khi ẩn
         setMapSize(b.dataset.size, true); closeSizeMenu();
       });
     });
-    $("hideYes").addEventListener("click", function (e) { e.stopPropagation(); setMapSize("off", true); closeSizeMenu(); });
-    $("hideNo").addEventListener("click", function (e) { e.stopPropagation(); closeSizeMenu(); });
     $("btnShowMap").addEventListener("click", function () { setMapSize("md", true); });
     document.addEventListener("click", function (e) { if (!e.target.closest("#sizeMenu") && !$("sizeMenu").hidden) closeSizeMenu(); });
   }

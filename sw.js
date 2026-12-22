@@ -1,7 +1,7 @@
 /* Service worker: giúp mở lại trang khi mạng chập chờn.
    - File của trang và lịch trình: LUÔN lấy bản mới nhất từ mạng; chỉ khi mất mạng mới dùng bản đã lưu.
    - Ảnh & nền bản đồ: lưu lại sau lần xem đầu tiên. */
-const VERSION = "v8";
+const VERSION = "v10";
 const SHELL = "shell-" + VERSION;
 const RUNTIME = "runtime-" + VERSION;
 const ASSETS = [
