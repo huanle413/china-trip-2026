@@ -3,15 +3,15 @@
   "updated": "2026-12-23",
   "trip": {
     "title": "Tour Trung Quốc",
-    "route": "Thượng Hải · Ô Trấn · Hàng Châu",
-    "dates": "24 – 28/12/2026 · 5 ngày 4 đêm",
+    "route": "Thượng Hải · Hàng Châu · Ô Trấn",
+    "dates": "23 – 28/12/2026 · 5 ngày 4 đêm",
     "leader": {
       "name": "Huỳnh Minh Khoa",
       "role": "Trưởng đoàn",
       "phone": "+84938949091",
       "phoneDisplay": "0938 949 091"
     },
-    "flights": "HO1328 SGN → PVG · HO1327 PVG → SGN"
+    "flights": "9G634 SGN → PVG · 9G635 PVG → SGN (Sun PhuQuoc Airways)"
   },
   "cities": {
     "hcm": {
@@ -47,17 +47,9 @@
       "file": "1_wuzhen_aerial_2023.jpg",
       "hash": "3/3a"
     },
-    "qingshan": {
-      "file": "20200503青山湖.jpg",
-      "hash": "c/c8"
-    },
     "westlake": {
       "file": "West_Lake,_Hangzhou_2025.jpg",
       "hash": "1/17"
-    },
-    "yuefei": {
-      "file": "20230629_Yuewang_Miao.jpg",
-      "hash": "6/6b"
     },
     "qinghefang": {
       "file": "杭州清河坊.JPG",
@@ -99,9 +91,9 @@
       "file": "Oriental_Pearl_Tower_20251126.jpg",
       "hash": "6/6d"
     },
-    "xintiandi": {
-      "file": "Xintiandi5.jpg",
-      "hash": "7/7f"
+    "wukang": {
+      "file": "Wukang_Mansion_20251128.jpg",
+      "hash": "4/41"
     }
   },
   "places": {
@@ -123,13 +115,13 @@
       "desc": "Sân bay quốc tế lớn nhất Thượng Hải, ở phía đông thành phố. Đoàn làm thủ tục nhập cảnh tại đây."
     },
     "wuzhen": {
-      "name": "Ô Trấn",
+      "name": "Ô Trấn (Tây Sách)",
       "zh": "乌镇",
       "city": "wuzhen",
       "lat": 30.7448,
       "lng": 120.487,
       "img": "wuzhen",
-      "desc": "Thị trấn sông nước khoảng 1.300 năm tuổi, được UNESCO công nhận. Nhà gỗ san sát hai bên kênh, cầu đá vòm, thuyền chèo qua lại – đúng chất Giang Nam xưa. Buổi tối đèn lồng thắp dọc kênh, rất đáng đi dạo."
+      "desc": "Trấn cổ sông nước lớn nhất Trung Quốc, hơn 1.300 năm tuổi: cầu đá, đường lát đá, nhà gỗ chạm khắc hai bên kênh. Có thể tự thuê Hán phục chụp ảnh (tự túc). Tối đèn lồng thắp dọc kênh rất đẹp."
     },
     "wuzhen_hotel": {
       "name": "Khách sạn Zhenshui (Ô Trấn)",
@@ -141,16 +133,7 @@
       "hotel": true,
       "address": "No.118 Xizha Street (Nühong Street), Xizha Scenic Area, Tongxiang",
       "addressZh": "桐乡市乌镇西栅大街118号",
-      "desc": "Nghỉ đêm 25/12. Khách sạn 5 sao nằm ngay trong khu cổ trấn Tây Sách (Xizha) – buổi tối có thể đi bộ dạo phố cổ lên đèn."
-    },
-    "qingshan": {
-      "name": "Hồ Thanh Sơn",
-      "zh": "青山湖",
-      "city": "hangzhou",
-      "lat": 30.2614,
-      "lng": 119.7672,
-      "img": "qingshan",
-      "desc": "Hồ lớn ở Lâm An, phía tây Hàng Châu, bao quanh bởi rừng xanh. Nổi tiếng với rừng thủy sam mọc ngay giữa mặt nước – khung cảnh như tranh vẽ."
+      "desc": "Nghỉ đêm 25/12. Khách sạn 5 sao ngay trong khu cổ trấn Tây Sách – tối đi bộ dạo phố cổ lên đèn rất tiện."
     },
     "westlake": {
       "name": "Tây Hồ",
@@ -159,16 +142,7 @@
       "lat": 30.2469,
       "lng": 120.1442,
       "img": "westlake",
-      "desc": "Biểu tượng của Hàng Châu, di sản thế giới UNESCO. Hồ nằm giữa núi đồi, chùa tháp và các con đê cổ. Có thể đi du thuyền trên hồ (tự túc)."
-    },
-    "yuefei": {
-      "name": "Miếu Nhạc Phi",
-      "zh": "岳王庙",
-      "city": "hangzhou",
-      "lat": 30.2554,
-      "lng": 120.1372,
-      "img": "yuefei",
-      "desc": "Đền thờ danh tướng Nhạc Phi thời Nam Tống – biểu tượng của lòng trung nghĩa trong văn hóa Trung Hoa. Nằm ở bờ bắc Tây Hồ. Đoàn chụp hình bên ngoài."
+      "desc": "Biểu tượng của Hàng Châu, di sản thế giới UNESCO. Đoàn ngồi thuyền ngắm hồ: núi Cô Sơn, Đoạn Kiều, Trường Kiều, đê Tô – đê Bạch, Tam Đàm Ấn Nguyệt, Hoa Cảng – gắn với các truyền thuyết Lương Sơn Bá – Chúc Anh Đài, Bạch Xà – Thanh Xà."
     },
     "qinghefang": {
       "name": "Phố cổ Thanh Hà Phường",
@@ -177,7 +151,7 @@
       "lat": 30.2434,
       "lng": 120.1691,
       "img": "qinghefang",
-      "desc": "Phố lát đá, mái ngói cổ kiểu Giang Nam; thiên đường ăn vặt và quà lưu niệm (trà Long Tỉnh, quạt, lụa). Có Nhà Đồng Giang Nam với kiến trúc gỗ – đá đặc trưng vùng sông nước."
+      "desc": "Phố cổ giữa trung tâm Hàng Châu, mái ngói lát đá kiểu Giang Nam; nhiều quán ăn vặt và quà lưu niệm (trà Long Tỉnh, quạt, lụa). Có thể đoàn đổi sang phố cổ Trực Hà – khu phố cổ yên bình bên kênh đào."
     },
     "songcheng": {
       "name": "Show Tống Thành – Thiên Cổ Tình",
@@ -186,7 +160,7 @@
       "lat": 30.1719,
       "lng": 120.0936,
       "img": "songcheng",
-      "desc": "Show diễn sân khấu lớn kể lại lịch sử và truyền thuyết Hàng Châu, nhiều hiệu ứng nước, ánh sáng. Hàng Châu là nơi khởi đầu chuỗi show Thiên Cổ Tình. Đoàn mình không đi – chỉ để đọc thêm."
+      "desc": "Show sân khấu lớn kể lại lịch sử, truyền thuyết Hàng Châu, nhiều hiệu ứng nước và ánh sáng. Chi phí tự túc 380 tệ/khách – đoàn mình không đi, chỉ để đọc thêm."
     },
     "hz_hotel": {
       "name": "New Century Hotel Hàng Châu",
@@ -208,7 +182,7 @@
       "lat": 31.2432,
       "lng": 121.4405,
       "img": "jade",
-      "desc": "Ngôi chùa nổi tiếng trên đường Giang Ninh, phía tây Thượng Hải. Lưu giữ hai pho tượng Phật bằng ngọc trắng được thỉnh từ Miến Điện về."
+      "desc": "Một trong những ngôi chùa nổi tiếng nhất Trung Quốc, nổi bật với tượng Phật bằng ngọc bích trắng thỉnh từ Miến Điện, chạm khắc rất tinh xảo."
     },
     "bund": {
       "name": "Bến Thượng Hải",
@@ -217,7 +191,7 @@
       "lat": 31.238,
       "lng": 121.4861,
       "img": "bund",
-      "desc": "Dãy công trình kiến trúc châu Âu trăm năm tuổi chạy dọc sông Hoàng Phố. Bên kia sông là tháp truyền hình Đông Phương Minh Châu (ngắm từ xa, không lên tháp)."
+      "desc": "Dãy kiến trúc châu Âu trăm năm tuổi dọc sông Hoàng Phố – nơi giao thoa giữa Thượng Hải xưa và nay. Bên kia sông là Lục Gia Chủy với tháp Đông Phương Minh Châu."
     },
     "citygod": {
       "name": "Miếu Thành Hoàng",
@@ -226,7 +200,7 @@
       "lat": 31.2278,
       "lng": 121.4881,
       "img": "citygod",
-      "desc": "Miếu thờ các vị thành hoàng của Thượng Hải giữa khu phố cổ, cạnh vườn Dự Viên. Xung quanh là khu chợ, quán ăn và hàng lưu niệm rất nhộn nhịp."
+      "desc": "Khu miếu cổ giữa phố cổ Thượng Hải, kiến trúc xưa xen lẫn hiện đại; xung quanh là chợ, quán ăn, hàng lưu niệm rất nhộn nhịp – người dân lẫn du khách đều thích."
     },
     "nanjing": {
       "name": "Phố đi bộ Nam Kinh",
@@ -235,7 +209,7 @@
       "lat": 31.2357,
       "lng": 121.479,
       "img": "nanjing",
-      "desc": "Con phố mua sắm sầm uất bậc nhất Thượng Hải, rất nhiều cửa hàng, trung tâm thương mại và quán ăn; tối lên đèn rất đẹp. Đoàn tự do dạo chơi, ăn tối – nhớ giờ và điểm hẹn lên xe."
+      "desc": "Thiên đường mua sắm của Thượng Hải với hơn 600 cửa hàng lớn nhỏ, tối lên đèn rất đẹp. Đoàn tự do mua sắm, ăn tối tự túc – nhớ giờ và điểm hẹn."
     },
     "huangpu": {
       "name": "Du thuyền sông Hoàng Phố",
@@ -244,7 +218,7 @@
       "lat": 31.2412,
       "lng": 121.4915,
       "img": "huangpu",
-      "desc": "Ngắm hai bờ sông về đêm: một bên Bến Thượng Hải cổ kính, một bên khu Lục Gia Chủy với nhà chọc trời rực đèn. Chi phí tự túc."
+      "desc": "Ngắm hai bờ sông về đêm: một bên Bến Thượng Hải cổ kính, một bên Lục Gia Chủy rực đèn. Tự túc khoảng 200 tệ/khách. (Nếu đêm 25 đoàn ở khách sạn ngoài Ô Trấn thì được tặng du thuyền này.)"
     },
     "sh_hotel": {
       "name": "Holiday Inn Express Shanghai New Jinqiao",
@@ -266,29 +240,7 @@
       "lat": 31.2397,
       "lng": 121.4998,
       "img": "pearl",
-      "desc": "Khu tài chính bên bờ đông sông Hoàng Phố. Chụp hình bên ngoài ba biểu tượng: tháp Đông Phương Minh Châu, Tháp Thượng Hải (632 m – cao nhất Trung Quốc) và Tháp Kim Mậu."
-    },
-    "xintiandi": {
-      "name": "Tân Thiên Địa",
-      "zh": "新天地",
-      "city": "shanghai",
-      "lat": 31.2196,
-      "lng": 121.4745,
-      "img": "xintiandi",
-      "desc": "Dãy nhà cổ kiểu \"thạch khố môn\" được cải tạo thành khu nhà hàng, cà phê, cửa hàng thời trang – nơi cũ và mới đan xen. Tự do tham quan."
-    },
-    "disney": {
-      "name": "Disneyland Thượng Hải",
-      "zh": "上海迪士尼乐园",
-      "city": "shanghai",
-      "lat": 31.144,
-      "lng": 121.657,
-      "desc": "Lựa chọn tự túc (giá tham khảo 3.000.000đ): trò chơi, show diễn, diễu hành, pháo hoa buổi tối. Tự túc ăn trong công viên."
-    },
-    "banquet": {
-      "name": "Yến tiệc Cung đình Thượng Hải",
-      "city": "shanghai",
-      "desc": "Lựa chọn tự túc (giá tham khảo 3,5 – 4 triệu đồng): bữa tiệc theo phong cách ngự thiện cung đình, có biểu diễn truyền thống. Cần đặt vé trước."
+      "desc": "Khu tài chính trên bán đảo bên sông Hoàng Phố, nhà chọc trời như thành phố tương lai. Chụp hình bên ngoài tháp truyền hình Đông Phương Minh Châu (468 m), cạnh đó là Tháp Thượng Hải và Tháp Kim Mậu."
     },
     "sh_hotel2": {
       "name": "Shanghai Lu'an Garden Hotel",
@@ -301,20 +253,46 @@
       "hotel": true,
       "address": "No. 1437 Nanliu Highway, Pudong New Area, Shanghai",
       "addressZh": "上海市浦东新区南六公路1437号",
-      "desc": "Nghỉ đêm 27/12. Khách sạn gần sân bay Phố Đông, tiện ra sân bay hôm về."
+      "desc": "Nghỉ ngơi tối 27/12, rạng sáng 28/12 trả phòng ra sân bay. Gần sân bay Phố Đông."
+    },
+    "wukang": {
+      "name": "Đường Vũ Khang (Wukang)",
+      "zh": "武康路",
+      "city": "shanghai",
+      "lat": 31.20626,
+      "lng": 121.43373,
+      "img": "wukang",
+      "desc": "Con phố lịch sử trong khu tô giới Pháp cũ, nhiều biệt thự kiến trúc Pháp sang trọng. Điểm chụp ảnh nổi tiếng nhất là tòa nhà Vũ Khang hình mũi tàu ở đầu đường."
+    },
+    "louis": {
+      "name": "Tàu Louis (Louis Vuitton)",
+      "zh": "路易号",
+      "city": "shanghai",
+      "lat": 31.23253,
+      "lng": 121.45806,
+      "img": "nanjing",
+      "desc": "Cửa hàng flagship của Louis Vuitton hình con tàu hơi nước khổng lồ, ở HKRI Taikoo Hui, đường Nam Kinh Tây. Đoàn check-in chụp ảnh bên ngoài."
     }
   },
   "days": [
     {
       "n": 1,
+      "date": "2026-12-23",
+      "title": "TP.HCM → Thượng Hải",
+      "meals": "Ăn tối trên máy bay",
+      "img": "pvg",
+      "nightText": "Nghỉ trên máy bay"
+    },
+    {
+      "n": 2,
       "date": "2026-12-24",
-      "title": "TP.HCM → Thượng Hải → Hàng Châu",
+      "title": "Thượng Hải → Hàng Châu",
       "meals": "Ăn 3 bữa",
       "img": "westlake",
       "night": "hz_hotel"
     },
     {
-      "n": 2,
+      "n": 3,
       "date": "2026-12-25",
       "title": "Hàng Châu → Ô Trấn",
       "meals": "Ăn 3 bữa",
@@ -322,27 +300,20 @@
       "night": "wuzhen_hotel"
     },
     {
-      "n": 3,
+      "n": 4,
       "date": "2026-12-26",
       "title": "Ô Trấn → Thượng Hải",
-      "meals": "Ăn 3 bữa",
+      "meals": "Ăn sáng, trưa · tối tự túc",
       "img": "bund",
       "night": "sh_hotel"
     },
     {
-      "n": 4,
-      "date": "2026-12-27",
-      "title": "Thượng Hải – ngày tự do",
-      "meals": "Ăn sáng",
-      "img": "nanjing",
-      "night": "sh_hotel2"
-    },
-    {
       "n": 5,
-      "date": "2026-12-28",
+      "date": "2026-12-27",
       "title": "Thượng Hải → TP.HCM",
       "meals": "Ăn 3 bữa",
-      "img": "pearl"
+      "img": "wukang",
+      "night": "sh_hotel2"
     }
   ],
   "segments": [
@@ -352,25 +323,25 @@
       "kind": "meet",
       "slot": "Chiều tối 23/12",
       "start": "2026-12-23T19:45",
-      "end": "2026-12-23T22:00",
+      "end": "2026-12-23T22:45",
       "title": "Tập trung tại sân bay Tân Sơn Nhất",
-      "note": "Có mặt lúc 18:45 tại cột số 9, cổng D2 – ga quốc tế Tân Sơn Nhất. Trưởng đoàn đón và làm thủ tục check-in.",
+      "timeText": "18:45 (giờ VN)",
+      "note": "Có mặt lúc 18:45 tại cột số 9, cổng D2 – ga quốc tế Tân Sơn Nhất. Trưởng đoàn hướng dẫn làm thủ tục check-in.",
       "places": [
         "sgn"
-      ],
-      "timeText": "18:45 (giờ VN)"
+      ]
     },
     {
       "id": "d1-flight",
       "day": 1,
       "kind": "flight",
       "slot": "Chuyến bay",
+      "start": "2026-12-23T22:45",
+      "end": "2026-12-24T02:45",
+      "title": "Bay 9G634 TP.HCM → Thượng Hải",
       "exact": true,
-      "start": "2026-12-23T22:00",
-      "end": "2026-12-24T02:05",
-      "timeText": "~21:00 (giờ VN, dự kiến) → ~02:00 (giờ TQ)",
-      "title": "Bay HO1328 TP.HCM → Thượng Hải",
-      "note": "Giờ bay dự kiến, chờ trưởng đoàn xác nhận theo vé. Bay khoảng 4 tiếng.",
+      "timeText": "21:45 (giờ VN) → 02:45 (giờ TQ)",
+      "note": "Hãng Sun PhuQuoc Airways, bay khoảng 4 tiếng. Nghỉ ngơi trên máy bay.",
       "route": [
         "sgn",
         "pvg"
@@ -380,27 +351,27 @@
       ]
     },
     {
-      "id": "d1-arrive",
-      "day": 1,
-      "kind": "meal",
-      "slot": "Sáng sớm",
-      "start": "2026-12-24T02:05",
-      "end": "2026-12-24T08:00",
-      "title": "Nhập cảnh, nghỉ ngơi & ăn sáng",
-      "note": "Làm thủ tục nhập cảnh tại sân bay Phố Đông, sau đó cả đoàn dùng bữa sáng.",
+      "id": "d2-arrive",
+      "day": 2,
+      "kind": "meet",
+      "slot": "Rạng sáng",
+      "start": "2026-12-24T02:45",
+      "end": "2026-12-24T04:00",
+      "title": "Nhập cảnh tại sân bay Phố Đông",
+      "note": "Làm thủ tục nhập cảnh, nhận hành lý. Xe và hướng dẫn viên đón đoàn lúc 04:00.",
       "places": [
         "pvg"
       ]
     },
     {
-      "id": "d1-bus",
-      "day": 1,
+      "id": "d2-bus",
+      "day": 2,
       "kind": "bus",
-      "slot": "Sáng",
-      "start": "2026-12-24T08:00",
-      "end": "2026-12-24T11:00",
-      "title": "Đi xe từ Thượng Hải về Hàng Châu",
-      "note": "Khoảng 3 tiếng đi xe. Tranh thủ nghỉ ngơi sau chuyến bay đêm.",
+      "slot": "Sáng sớm",
+      "start": "2026-12-24T04:00",
+      "end": "2026-12-24T07:30",
+      "title": "Đi xe về Hàng Châu",
+      "note": "Khoảng 3 tiếng đi xe – tranh thủ ngủ thêm trên xe.",
       "route": [
         "pvg",
         "westlake"
@@ -410,43 +381,65 @@
       ]
     },
     {
-      "id": "d1-lunch",
-      "day": 1,
+      "id": "d2-breakfast",
+      "day": 2,
       "kind": "meal",
-      "slot": "Trưa",
-      "start": "2026-12-24T11:00",
-      "end": "2026-12-24T13:30",
-      "title": "Ăn trưa tại Hàng Châu",
+      "slot": "Sáng",
+      "start": "2026-12-24T07:30",
+      "end": "2026-12-24T08:30",
+      "title": "Ăn sáng tại Hàng Châu",
       "places": [
         "westlake"
       ]
     },
     {
-      "id": "d1-westlake",
-      "day": 1,
+      "id": "d2-westlake",
+      "day": 2,
+      "kind": "visit",
+      "slot": "Sáng",
+      "start": "2026-12-24T08:30",
+      "end": "2026-12-24T11:30",
+      "title": "Ngồi thuyền ngắm Tây Hồ",
+      "places": [
+        "westlake"
+      ]
+    },
+    {
+      "id": "d2-lunch",
+      "day": 2,
+      "kind": "meal",
+      "slot": "Trưa",
+      "start": "2026-12-24T11:30",
+      "end": "2026-12-24T13:00",
+      "title": "Ăn trưa",
+      "places": [
+        "westlake"
+      ]
+    },
+    {
+      "id": "d2-qinghefang",
+      "day": 2,
       "kind": "visit",
       "slot": "Chiều",
-      "start": "2026-12-24T13:30",
-      "end": "2026-12-24T18:00",
-      "title": "Tây Hồ · Miếu Nhạc Phi · Thanh Hà Phường",
-      "note": "Thứ tự tham quan có thể thay đổi theo hướng dẫn viên. Du thuyền Tây Hồ là tùy chọn, tự túc.",
+      "start": "2026-12-24T13:00",
+      "end": "2026-12-24T17:00",
+      "title": "Dạo phố cổ Thanh Hà Phường",
+      "note": "Hoặc đoàn đi phố cổ Trực Hà bên kênh đào – theo sắp xếp của hướng dẫn viên.",
       "places": [
-        "westlake",
-        "yuefei",
         "qinghefang"
       ]
     },
     {
-      "id": "d1-evening",
-      "day": 1,
+      "id": "d2-evening",
+      "day": 2,
       "kind": "meal",
       "slot": "Tối",
-      "start": "2026-12-24T18:00",
-      "end": "2026-12-24T22:00",
-      "title": "Ăn tối, về khách sạn nghỉ ngơi",
-      "note": "Buổi tối có show Tống Thành (tự túc) – đoàn mình không đi.",
+      "start": "2026-12-24T17:00",
+      "end": "2026-12-24T20:00",
+      "title": "Ăn tối, về khách sạn Hàng Châu",
+      "note": "Tối có show Tống Thành (tự túc 380 tệ/khách) – đoàn mình không đi.",
       "route": [
-        "westlake",
+        "qinghefang",
         "hz_hotel"
       ],
       "places": [
@@ -457,11 +450,11 @@
       ]
     },
     {
-      "id": "d1-night",
-      "day": 1,
+      "id": "d2-night",
+      "day": 2,
       "kind": "hotel",
       "slot": "Đêm",
-      "start": "2026-12-24T22:00",
+      "start": "2026-12-24T20:00",
       "end": "2026-12-25T06:00",
       "title": "Nghỉ đêm tại Hàng Châu",
       "places": [
@@ -469,8 +462,8 @@
       ]
     },
     {
-      "id": "d2-breakfast",
-      "day": 2,
+      "id": "d3-breakfast",
+      "day": 3,
       "kind": "meal",
       "slot": "Sáng sớm",
       "start": "2026-12-25T06:00",
@@ -481,78 +474,89 @@
       ]
     },
     {
-      "id": "d2-qingshan",
-      "day": 2,
+      "id": "d3-bus",
+      "day": 3,
       "kind": "bus",
       "slot": "Sáng",
       "start": "2026-12-25T08:00",
-      "end": "2026-12-25T11:30",
-      "title": "Đi xe tới Hồ Thanh Sơn, tham quan",
+      "end": "2026-12-25T10:00",
+      "title": "Đi xe về Ô Trấn",
+      "note": "Khoảng 80 km, gần 2 tiếng đi xe.",
       "route": [
         "hz_hotel",
-        "qingshan"
-      ],
-      "places": [
-        "qingshan"
-      ]
-    },
-    {
-      "id": "d2-lunch",
-      "day": 2,
-      "kind": "bus",
-      "slot": "Trưa",
-      "start": "2026-12-25T11:30",
-      "end": "2026-12-25T14:00",
-      "title": "Ăn trưa, đi xe về Ô Trấn",
-      "note": "Khoảng 2 tiếng đi xe.",
-      "route": [
-        "qingshan",
-        "wuzhen_hotel"
+        "wuzhen"
       ],
       "places": [
         "wuzhen"
       ]
     },
     {
-      "id": "d2-wuzhen",
-      "day": 2,
+      "id": "d3-wuzhen",
+      "day": 3,
       "kind": "visit",
-      "slot": "Chiều",
-      "start": "2026-12-25T14:00",
-      "end": "2026-12-25T18:00",
-      "title": "Tham quan cổ trấn Ô Trấn",
+      "slot": "Sáng",
+      "start": "2026-12-25T10:00",
+      "end": "2026-12-25T12:00",
+      "title": "Khám phá Ô Trấn (Tây Sách)",
+      "note": "Có thể tự thuê Hán phục chụp ảnh lưu niệm (tự túc).",
       "places": [
         "wuzhen"
       ]
     },
     {
-      "id": "d2-evening",
-      "day": 2,
+      "id": "d3-lunch",
+      "day": 3,
+      "kind": "meal",
+      "slot": "Trưa",
+      "start": "2026-12-25T12:00",
+      "end": "2026-12-25T13:30",
+      "title": "Ăn trưa",
+      "places": [
+        "wuzhen"
+      ]
+    },
+    {
+      "id": "d3-free",
+      "day": 3,
+      "kind": "free",
+      "slot": "Chiều",
+      "start": "2026-12-25T13:30",
+      "end": "2026-12-25T17:30",
+      "title": "Tự do tham quan Ô Trấn",
+      "note": "Nhớ giờ và điểm hẹn ăn tối với đoàn. Mặc ấm, đường lát đá đi chậm cho ba mẹ.",
+      "places": [
+        "wuzhen"
+      ]
+    },
+    {
+      "id": "d3-dinner",
+      "day": 3,
       "kind": "meal",
       "slot": "Tối",
-      "start": "2026-12-25T18:00",
-      "end": "2026-12-25T22:00",
-      "title": "Ăn tối, nhận phòng, dạo Ô Trấn về đêm",
-      "note": "Khách sạn nằm ngay trong khu Tây Sách – đi bộ ra phố cổ lên đèn rất tiện. Nhớ mặc ấm.",
+      "start": "2026-12-25T17:30",
+      "end": "2026-12-25T19:30",
+      "title": "Ăn tối tại nhà hàng",
+      "note": "Sau đó nhận phòng. Khách sạn nằm trong khu Tây Sách – đi bộ dạo phố cổ lên đèn rất tiện.",
       "places": [
         "wuzhen_hotel"
       ]
     },
     {
-      "id": "d2-night",
-      "day": 2,
+      "id": "d3-night",
+      "day": 3,
       "kind": "hotel",
       "slot": "Đêm",
-      "start": "2026-12-25T22:00",
+      "start": "2026-12-25T19:30",
       "end": "2026-12-26T06:00",
-      "title": "Nghỉ đêm tại Ô Trấn",
+      "title": "Nghỉ đêm khách sạn 5 sao Ô Trấn",
+      "note": "Nếu không xếp được khách sạn trong Ô Trấn, đoàn ở khách sạn 5 sao bên ngoài và được tặng du thuyền sông Hoàng Phố (200 tệ/khách).",
       "places": [
         "wuzhen_hotel"
       ]
     },
     {
-      "id": "d3-breakfast",
-      "day": 3,
+      "id": "d4-breakfast",
+      "day": 4,
       "kind": "meal",
       "slot": "Sáng sớm",
       "start": "2026-12-26T06:00",
@@ -563,13 +567,13 @@
       ]
     },
     {
-      "id": "d3-bus",
-      "day": 3,
+      "id": "d4-bus",
+      "day": 4,
       "kind": "bus",
       "slot": "Sáng",
       "start": "2026-12-26T08:00",
-      "end": "2026-12-26T11:00",
-      "title": "Đi xe từ Ô Trấn về Thượng Hải",
+      "end": "2026-12-26T10:30",
+      "title": "Đi xe về Thượng Hải",
       "note": "Khoảng 2–2,5 tiếng đi xe.",
       "route": [
         "wuzhen_hotel",
@@ -580,42 +584,81 @@
       ]
     },
     {
-      "id": "d3-jade",
-      "day": 3,
+      "id": "d4-jade",
+      "day": 4,
       "kind": "visit",
-      "slot": "Trưa",
-      "start": "2026-12-26T11:00",
-      "end": "2026-12-26T13:30",
-      "title": "Chùa Phật Ngọc & ăn trưa",
+      "slot": "Sáng",
+      "start": "2026-12-26T10:30",
+      "end": "2026-12-26T11:15",
+      "title": "Chùa Phật Ngọc",
       "places": [
         "jade"
       ]
     },
     {
-      "id": "d3-afternoon",
-      "day": 3,
+      "id": "d4-citygod",
+      "day": 4,
       "kind": "visit",
-      "slot": "Chiều",
-      "start": "2026-12-26T13:30",
-      "end": "2026-12-26T18:00",
-      "title": "Bến Thượng Hải · Miếu Thành Hoàng",
-      "note": "Thứ tự tham quan có thể thay đổi theo hướng dẫn viên.",
+      "slot": "Trưa",
+      "start": "2026-12-26T11:15",
+      "end": "2026-12-26T12:30",
+      "title": "Miếu Thành Hoàng",
+      "route": [
+        "jade",
+        "citygod"
+      ],
       "places": [
-        "bund",
         "citygod"
       ]
     },
     {
-      "id": "d3-evening",
-      "day": 3,
+      "id": "d4-lunch",
+      "day": 4,
       "kind": "meal",
+      "slot": "Trưa",
+      "start": "2026-12-26T12:30",
+      "end": "2026-12-26T13:30",
+      "title": "Ăn trưa tại nhà hàng",
+      "places": [
+        "citygod"
+      ]
+    },
+    {
+      "id": "d4-bund",
+      "day": 4,
+      "kind": "visit",
+      "slot": "Chiều",
+      "start": "2026-12-26T13:30",
+      "end": "2026-12-26T15:00",
+      "title": "Bến Thượng Hải",
+      "places": [
+        "bund"
+      ]
+    },
+    {
+      "id": "d4-nanjing",
+      "day": 4,
+      "kind": "free",
+      "slot": "Chiều",
+      "start": "2026-12-26T15:00",
+      "end": "2026-12-26T18:00",
+      "title": "Tự do mua sắm phố đi bộ Nam Kinh",
+      "note": "Nhớ giờ và điểm hẹn lên xe.",
+      "places": [
+        "nanjing"
+      ]
+    },
+    {
+      "id": "d4-evening",
+      "day": 4,
+      "kind": "free",
       "slot": "Tối",
       "start": "2026-12-26T18:00",
-      "end": "2026-12-26T22:00",
-      "title": "Ăn tối · du thuyền sông Hoàng Phố (tùy chọn)",
-      "note": "Du thuyền là tự túc, có thể đăng ký. Sau đó về khách sạn ở khu Kim Kiều (Phố Đông).",
+      "end": "2026-12-26T21:30",
+      "title": "Ăn tối tự túc · du thuyền sông Hoàng Phố (tùy chọn)",
+      "note": "Du thuyền tự túc khoảng 200 tệ/khách, hoặc đi tàu điện ngầm khám phá thành phố. Sau đó về khách sạn ở khu Kim Kiều (Phố Đông).",
       "route": [
-        "bund",
+        "nanjing",
         "sh_hotel"
       ],
       "places": [
@@ -624,11 +667,11 @@
       ]
     },
     {
-      "id": "d3-night",
-      "day": 3,
+      "id": "d4-night",
+      "day": 4,
       "kind": "hotel",
       "slot": "Đêm",
-      "start": "2026-12-26T22:00",
+      "start": "2026-12-26T21:30",
       "end": "2026-12-27T06:00",
       "title": "Nghỉ đêm tại Thượng Hải (Kim Kiều)",
       "places": [
@@ -636,56 +679,16 @@
       ]
     },
     {
-      "id": "d4-breakfast",
-      "day": 4,
-      "kind": "meal",
-      "slot": "Sáng sớm",
-      "start": "2026-12-27T06:00",
-      "end": "2026-12-27T09:00",
-      "title": "Ăn sáng, trả phòng",
-      "note": "Tối nay đổi sang khách sạn gần sân bay – hỏi trưởng đoàn cách gửi hành lý.",
-      "places": [
-        "sh_hotel"
-      ]
-    },
-    {
-      "id": "d4-free",
-      "day": 4,
-      "kind": "free",
-      "slot": "Cả ngày",
-      "start": "2026-12-27T09:00",
-      "end": "2026-12-27T20:00",
-      "title": "Ngày tự do – lịch trình sẽ cập nhật",
-      "note": "Chưa chốt kế hoạch. Tự do tham quan, mua sắm. Tối về khách sạn gần sân bay (Lu'an Garden) – địa chỉ chữ Hán để đưa tài xế có ở tab Giao tiếp.",
-      "places": [],
-      "extra": [
-        "disney",
-        "banquet"
-      ]
-    },
-    {
-      "id": "d4-night",
-      "day": 4,
-      "kind": "hotel",
-      "slot": "Đêm",
-      "start": "2026-12-27T20:00",
-      "end": "2026-12-28T06:00",
-      "title": "Nghỉ đêm gần sân bay Phố Đông",
-      "places": [
-        "sh_hotel2"
-      ]
-    },
-    {
       "id": "d5-breakfast",
       "day": 5,
       "kind": "meal",
       "slot": "Sáng sớm",
-      "start": "2026-12-28T06:00",
-      "end": "2026-12-28T08:00",
-      "title": "Ăn sáng",
-      "note": "Hành lý: gửi khách sạn hoặc để trên xe theo hướng dẫn trưởng đoàn – chiều đoàn quay về khách sạn trước khi ra sân bay.",
+      "start": "2026-12-27T06:00",
+      "end": "2026-12-27T08:00",
+      "title": "Ăn sáng, trả phòng",
+      "note": "Kiểm tra kỹ hành lý, hộ chiếu trước khi rời phòng.",
       "places": [
-        "sh_hotel2"
+        "sh_hotel"
       ]
     },
     {
@@ -693,11 +696,11 @@
       "day": 5,
       "kind": "bus",
       "slot": "Sáng",
-      "start": "2026-12-28T08:00",
-      "end": "2026-12-28T09:00",
-      "title": "Đi xe vào trung tâm Thượng Hải",
+      "start": "2026-12-27T08:00",
+      "end": "2026-12-27T09:00",
+      "title": "Đi xe tới Lục Gia Chủy",
       "route": [
-        "sh_hotel2",
+        "sh_hotel",
         "lujiazui"
       ],
       "places": [
@@ -705,16 +708,16 @@
       ]
     },
     {
-      "id": "d5-morning",
+      "id": "d5-lujiazui",
       "day": 5,
       "kind": "visit",
       "slot": "Sáng",
-      "start": "2026-12-28T09:00",
-      "end": "2026-12-28T11:30",
-      "title": "Lục Gia Chủy · Tân Thiên Địa",
+      "start": "2026-12-27T09:00",
+      "end": "2026-12-27T12:00",
+      "title": "Lục Gia Chủy · tháp Đông Phương Minh Châu",
+      "note": "Chụp hình bên ngoài tháp, không lên tháp.",
       "places": [
-        "lujiazui",
-        "xintiandi"
+        "lujiazui"
       ]
     },
     {
@@ -722,55 +725,83 @@
       "day": 5,
       "kind": "meal",
       "slot": "Trưa",
-      "start": "2026-12-28T11:30",
-      "end": "2026-12-28T13:00",
+      "start": "2026-12-27T12:00",
+      "end": "2026-12-27T13:30",
       "title": "Ăn trưa",
       "places": [
-        "xintiandi"
+        "lujiazui"
       ]
     },
     {
-      "id": "d5-outlet",
+      "id": "d5-wukang",
       "day": 5,
-      "kind": "free",
+      "kind": "visit",
       "slot": "Chiều",
-      "start": "2026-12-28T13:00",
-      "end": "2026-12-28T15:30",
-      "title": "Mua sắm tự do ở phố đi bộ Nam Kinh",
-      "places": [
-        "nanjing"
-      ],
-      "note": "Lịch tour ghi là Outlet. Nhớ giờ và điểm hẹn lên xe.",
+      "start": "2026-12-27T13:30",
+      "end": "2026-12-27T15:30",
+      "title": "Đường Vũ Khang (Wukang)",
       "route": [
-        "xintiandi",
-        "nanjing"
+        "lujiazui",
+        "wukang"
+      ],
+      "places": [
+        "wukang"
       ]
     },
     {
-      "id": "d5-back",
+      "id": "d5-louis",
       "day": 5,
-      "kind": "bus",
+      "kind": "visit",
       "slot": "Chiều",
-      "start": "2026-12-28T15:30",
-      "end": "2026-12-28T16:30",
-      "title": "Về khách sạn sửa soạn hành lý",
-      "note": "Khách sạn Lu'an Garden, gần sân bay.",
+      "start": "2026-12-27T15:30",
+      "end": "2026-12-27T17:30",
+      "title": "Check-in tàu Louis (Louis Vuitton)",
       "route": [
-        "nanjing",
-        "sh_hotel2"
+        "wukang",
+        "louis"
       ],
       "places": [
-        "sh_hotel2"
+        "louis"
       ]
     },
     {
       "id": "d5-dinner",
       "day": 5,
       "kind": "meal",
-      "slot": "Chiều tối",
-      "start": "2026-12-28T16:30",
-      "end": "2026-12-28T17:30",
-      "title": "Ăn tối",
+      "slot": "Tối",
+      "start": "2026-12-27T17:30",
+      "end": "2026-12-27T19:00",
+      "title": "Ăn tối tại nhà hàng",
+      "places": [
+        "louis"
+      ]
+    },
+    {
+      "id": "d5-hotel",
+      "day": 5,
+      "kind": "bus",
+      "slot": "Tối",
+      "start": "2026-12-27T19:00",
+      "end": "2026-12-27T20:30",
+      "title": "Về khách sạn gần sân bay, nhận phòng",
+      "note": "Khoảng 40 km.",
+      "route": [
+        "louis",
+        "sh_hotel2"
+      ],
+      "places": [
+        "sh_hotel2"
+      ]
+    },
+    {
+      "id": "d5-rest",
+      "day": 5,
+      "kind": "hotel",
+      "slot": "Đêm",
+      "start": "2026-12-27T20:30",
+      "end": "2026-12-28T01:30",
+      "title": "Nghỉ ngơi ở khách sạn gần sân bay",
+      "note": "Ngủ sớm – rạng sáng phải dậy ra sân bay. Giờ dậy và trả phòng theo hẹn của hướng dẫn viên.",
       "places": [
         "sh_hotel2"
       ]
@@ -779,30 +810,31 @@
       "id": "d5-airport",
       "day": 5,
       "kind": "bus",
-      "slot": "Chiều tối",
-      "start": "2026-12-28T17:30",
-      "end": "2026-12-28T19:55",
-      "title": "Ra sân bay Phố Đông, làm thủ tục",
+      "slot": "Rạng sáng 28/12",
+      "start": "2026-12-28T01:30",
+      "end": "2026-12-28T04:15",
+      "title": "Trả phòng, ra sân bay Phố Đông làm thủ tục",
+      "timeText": "Theo giờ hẹn của HDV",
+      "note": "Khoảng 17 km. Giờ ghi trên trang là ước tính.",
       "route": [
         "sh_hotel2",
         "pvg"
       ],
       "places": [
         "pvg"
-      ],
-      "note": "Khoảng 17 km. Làm thủ tục bay quốc tế, nên có mặt trước giờ bay ít nhất 2 tiếng."
+      ]
     },
     {
       "id": "d5-flight",
       "day": 5,
       "kind": "flight",
       "slot": "Chuyến bay",
+      "start": "2026-12-28T04:15",
+      "end": "2026-12-28T09:40",
+      "title": "Bay 9G635 Thượng Hải → TP.HCM",
       "exact": true,
-      "start": "2026-12-28T19:55",
-      "end": "2026-12-29T00:25",
-      "timeText": "19:55 (giờ TQ) → 23:25 (giờ VN)",
-      "title": "Bay HO1327 Thượng Hải → TP.HCM",
-      "note": "Đến Tân Sơn Nhất khoảng 23:25 giờ VN. Hướng dẫn viên chia tay đoàn.",
+      "timeText": "04:15 (giờ TQ) → 08:40 (giờ VN)",
+      "note": "Về đến Tân Sơn Nhất làm thủ tục nhập cảnh, nhận hành lý. Kết thúc chương trình.",
       "route": [
         "pvg",
         "sgn"
@@ -813,53 +845,57 @@
     }
   ],
   "routes": {
-    "_ghi_chu": "Tuyến đường xe đi (lấy từ OpenStreetMap/OSRM). Khóa = 'điểm đi-điểm đến'.",
-    "westlake-hz_hotel": {
-      "km": 18,
-      "pts": [[30.24512,120.15195],[30.2443,120.15391],[30.24332,120.15319],[30.23975,120.15362],[30.23563,120.15131],[30.23392,120.15468],[30.23201,120.15486],[30.23053,120.15596],[30.22818,120.16243],[30.22779,120.16582],[30.2219,120.1671],[30.19858,120.18189],[30.18868,120.18399],[30.18109,120.18383],[30.17553,120.18299],[30.17474,120.18343],[30.17584,120.19302],[30.17464,120.2069],[30.17504,120.21778],[30.17307,120.22595],[30.17215,120.24385],[30.17019,120.25145],[30.17093,120.25587],[30.17031,120.25782],[30.16723,120.2589],[30.1673,120.26771],[30.1665,120.26775]]
-    },
     "pvg-westlake": {
       "km": 206,
       "pts": [[31.14355,121.80557],[31.14475,121.80522],[31.14674,121.8061],[31.14925,121.80504],[31.14843,121.80133],[31.14569,121.80195],[31.14415,121.80442],[31.11222,121.81664],[31.11006,121.81652],[31.10789,121.81542],[31.10622,121.81348],[31.10535,121.81118],[31.09667,121.75953],[31.09712,121.73171],[31.09409,121.70107],[31.09383,121.67156],[31.08866,121.62984],[31.08822,121.59919],[31.08648,121.58605],[31.08312,121.57522],[31.07735,121.56316],[31.07406,121.55787],[31.06699,121.54914],[31.06354,121.5433],[31.05648,121.5233],[31.05452,121.51199],[31.05247,121.46768],[31.04689,121.43013],[31.04507,121.42268],[31.03823,121.40169],[31.03591,121.39013],[31.02623,121.36121],[31.02226,121.35321],[31.0188,121.34331],[31.01622,121.33827],[31.01213,121.33329],[30.99187,121.31212],[30.98835,121.30643],[30.98642,121.30044],[30.98339,121.27861],[30.98134,121.25446],[30.98196,121.20597],[30.98141,121.15728],[30.98116,121.14818],[30.97896,121.12622],[30.97851,121.09909],[30.97734,121.098],[30.97474,121.09796],[30.96578,121.09499],[30.95696,121.09295],[30.94975,121.09003],[30.92768,121.07464],[30.91888,121.06529],[30.90161,121.03955],[30.8956,121.03336],[30.88334,121.02271],[30.86436,120.99942],[30.84606,120.98298],[30.83584,120.97963],[30.83114,120.97649],[30.82356,120.96996],[30.80399,120.95037],[30.79592,120.94182],[30.78013,120.92131],[30.77469,120.91278],[30.76868,120.90011],[30.76451,120.89314],[30.74797,120.87332],[30.7391,120.86038],[30.73218,120.85264],[30.71382,120.83666],[30.6894,120.80624],[30.68281,120.79708],[30.67785,120.78775],[30.66815,120.7597],[30.66456,120.75206],[30.65719,120.73905],[30.64597,120.71114],[30.62365,120.67257],[30.61675,120.66346],[30.59891,120.64378],[30.59264,120.63856],[30.5795,120.63075],[30.57192,120.62471],[30.55774,120.6085],[30.55052,120.59793],[30.54595,120.58875],[30.5368,120.56515],[30.53508,120.55884],[30.53215,120.54006],[30.52726,120.52697],[30.52199,120.51808],[30.51143,120.50556],[30.50866,120.50112],[30.50164,120.48519],[30.49097,120.46753],[30.48417,120.4486],[30.48034,120.44003],[30.46493,120.41438],[30.45984,120.40886],[30.43585,120.3897],[30.43057,120.384],[30.41858,120.36133],[30.40032,120.33433],[30.39752,120.32899],[30.38757,120.30492],[30.3761,120.28664],[30.37344,120.28377],[30.36889,120.28053],[30.35343,120.27499],[30.34772,120.27185],[30.34499,120.26937],[30.32841,120.24859],[30.32356,120.24367],[30.31843,120.23964],[30.2991,120.22692],[30.29448,120.22527],[30.28972,120.2247],[30.28736,120.22118],[30.27977,120.20288],[30.2778,120.181],[30.26821,120.18331],[30.25444,120.18244],[30.2524,120.18151],[30.25204,120.18036],[30.25315,120.1696],[30.25293,120.15828],[30.25087,120.15599],[30.24816,120.15609],[30.2443,120.15391],[30.24512,120.15195]]
-    },
-    "hz_hotel-qingshan": {
-      "km": 68,
-      "pts": [[30.1665,120.26775],[30.16736,120.2677],[30.16745,120.25929],[30.1705,120.25782],[30.1713,120.2557],[30.17201,120.258],[30.17034,120.2514],[30.17231,120.24358],[30.1731,120.22678],[30.17517,120.2174],[30.17474,120.20691],[30.17594,120.19372],[30.17534,120.18524],[30.17594,120.15006],[30.17236,120.13672],[30.17055,120.13426],[30.16667,120.13182],[30.16503,120.12971],[30.15551,120.10759],[30.14891,120.09014],[30.14818,120.08266],[30.15076,120.04242],[30.14841,120.02278],[30.15105,120.00898],[30.15106,120.00561],[30.15039,120.00025],[30.14855,119.99408],[30.14604,119.9891],[30.13975,119.98051],[30.14924,119.97487],[30.16529,119.97316],[30.16995,119.97047],[30.17293,119.96975],[30.17903,119.97023],[30.18094,119.97108],[30.18286,119.97323],[30.18469,119.97752],[30.18655,119.98006],[30.18951,119.98187],[30.1993,119.98414],[30.20768,119.98417],[30.20985,119.98301],[30.21326,119.97926],[30.21495,119.97854],[30.22089,119.97933],[30.22691,119.97885],[30.23515,119.97923],[30.2356,119.97655],[30.23716,119.97348],[30.24384,119.96663],[30.24647,119.96289],[30.25263,119.94684],[30.25348,119.9431],[30.25277,119.93975],[30.24402,119.92164],[30.24364,119.91899],[30.24426,119.91055],[30.24949,119.89367],[30.2506,119.88012],[30.25492,119.86337],[30.2553,119.85741],[30.25997,119.85722],[30.25968,119.82268],[30.26155,119.8105],[30.26435,119.77758],[30.26327,119.76958],[30.26062,119.76049],[30.26016,119.75381],[30.25921,119.75159],[30.25383,119.74508],[30.25993,119.75343],[30.26042,119.76068],[30.26205,119.7669]]
-    },
-    "qingshan-wuzhen_hotel": {
-      "km": 106,
-      "pts": [[30.26205,119.7669],[30.26413,119.77847],[30.26128,119.81079],[30.25944,119.82145],[30.25989,119.85922],[30.26114,119.86242],[30.2655,119.86793],[30.26712,119.87103],[30.26811,119.8756],[30.26829,119.8833],[30.27404,119.90126],[30.27596,119.9035],[30.28169,119.90567],[30.28325,119.90807],[30.28455,119.91882],[30.28911,119.93726],[30.286,119.95315],[30.28901,119.96987],[30.30272,119.96852],[30.31346,119.96802],[30.32206,119.96864],[30.33711,119.96722],[30.3396,119.97127],[30.34429,119.98304],[30.34799,119.9986],[30.34953,120.00982],[30.35355,120.02231],[30.354,120.02591],[30.36755,120.03186],[30.36718,120.04378],[30.37392,120.04334],[30.3811,120.0445],[30.39269,120.0589],[30.40963,120.07168],[30.4276,120.08168],[30.43054,120.08215],[30.43677,120.08159],[30.43984,120.08303],[30.44193,120.08625],[30.44857,120.10445],[30.45137,120.10761],[30.45397,120.11543],[30.46476,120.13704],[30.46531,120.14043],[30.46478,120.15268],[30.46427,120.15371],[30.46309,120.15343],[30.46221,120.15173],[30.46331,120.15038],[30.47106,120.15079],[30.47996,120.14925],[30.4864,120.15141],[30.49139,120.15663],[30.49704,120.16858],[30.5034,120.17691],[30.51079,120.183],[30.52078,120.18816],[30.52769,120.19251],[30.53346,120.19749],[30.53759,120.20204],[30.54351,120.21076],[30.54748,120.21934],[30.55005,120.22802],[30.55223,120.24167],[30.55479,120.24858],[30.57546,120.28069],[30.58338,120.29814],[30.58956,120.30835],[30.5955,120.31538],[30.60249,120.32153],[30.62908,120.33769],[30.63892,120.3463],[30.64543,120.35491],[30.6534,120.36987],[30.65958,120.3789],[30.66588,120.38599],[30.67639,120.39546],[30.68252,120.403],[30.68737,120.41159],[30.69581,120.43317],[30.69943,120.43914],[30.70563,120.44461],[30.71683,120.44949],[30.71976,120.45176],[30.72042,120.45372],[30.72019,120.45716],[30.71683,120.47146],[30.71576,120.48105],[30.71617,120.49142],[30.71794,120.50182],[30.71697,120.50316],[30.7151,120.50249],[30.71344,120.49945],[30.71366,120.49799],[30.71881,120.49584],[30.72148,120.495],[30.72675,120.49504],[30.733,120.49375],[30.73874,120.49458],[30.74221,120.48389],[30.74405,120.4828],[30.74741,120.48404],[30.74988,120.4766],[30.75048,120.47639]]
     },
     "wuzhen_hotel-jade": {
       "km": 132,
       "pts": [[30.75048,120.47639],[30.74988,120.4766],[30.74741,120.48404],[30.74448,120.48275],[30.74229,120.48334],[30.73869,120.49449],[30.73309,120.49366],[30.72647,120.49499],[30.72132,120.49492],[30.71396,120.49733],[30.71176,120.4978],[30.71097,120.4973],[30.71126,120.49652],[30.71207,120.49689],[30.71493,120.50255],[30.71897,120.50466],[30.72183,120.51136],[30.72679,120.51981],[30.74152,120.53668],[30.74898,120.54244],[30.76632,120.55059],[30.79074,120.56655],[30.79513,120.57046],[30.80738,120.58374],[30.81487,120.5945],[30.81899,120.60397],[30.82408,120.61997],[30.83442,120.64206],[30.83754,120.65332],[30.83851,120.66019],[30.83872,120.66909],[30.83619,120.68777],[30.83582,120.69622],[30.83685,120.70786],[30.83885,120.71618],[30.84515,120.7307],[30.8576,120.74964],[30.86269,120.75981],[30.86662,120.77261],[30.86901,120.78906],[30.87098,120.7972],[30.88273,120.82456],[30.88338,120.82812],[30.88503,120.82843],[30.88808,120.82591],[30.89247,120.8248],[30.91257,120.82386],[30.91894,120.82407],[30.93654,120.82622],[30.96013,120.82486],[30.97566,120.82606],[30.98079,120.82592],[30.99131,120.82376],[31.00776,120.8175],[31.02118,120.81499],[31.03186,120.81216],[31.04171,120.81163],[31.04497,120.81418],[31.04729,120.82826],[31.04675,120.84883],[31.04919,120.86714],[31.04928,120.88575],[31.05013,120.89238],[31.06161,120.93114],[31.08077,120.97929],[31.08894,120.99256],[31.09193,121.00026],[31.09304,121.00811],[31.0934,121.03755],[31.09589,121.05157],[31.0983,121.05831],[31.10162,121.06503],[31.13278,121.1122],[31.13496,121.11628],[31.13659,121.1212],[31.13736,121.12765],[31.13751,121.18037],[31.13911,121.186],[31.14515,121.19907],[31.14796,121.20972],[31.14895,121.21966],[31.14884,121.24462],[31.14934,121.25176],[31.15543,121.28869],[31.16099,121.30898],[31.17281,121.33979],[31.17609,121.34466],[31.18345,121.35198],[31.18587,121.35574],[31.19348,121.37866],[31.20083,121.39158],[31.20403,121.40197],[31.20942,121.40973],[31.21216,121.42389],[31.21562,121.4277],[31.2159,121.4284],[31.21485,121.42901],[31.22408,121.42534],[31.22607,121.42321],[31.23312,121.42346],[31.23851,121.42729],[31.24001,121.43092],[31.24459,121.43611],[31.24499,121.4369],[31.2423,121.43973],[31.24289,121.44075]]
     },
-    "bund-sh_hotel": {
-      "km": 18,
-      "pts": [[31.238,121.48609],[31.23512,121.48706],[31.23306,121.48255],[31.23337,121.48026],[31.23242,121.47692],[31.23309,121.48027],[31.23291,121.48465],[31.23891,121.49281],[31.2401,121.49534],[31.24006,121.49677],[31.23843,121.50099],[31.23865,121.50415],[31.23722,121.50454],[31.23172,121.52101],[31.22448,121.53366],[31.22454,121.53464],[31.22818,121.54051],[31.23097,121.54835],[31.24608,121.57963],[31.26167,121.60366],[31.26481,121.61269],[31.27571,121.61271],[31.27571,121.61218]]
-    },
-    "nanjing-sh_hotel2": {
-      "km": 37,
-      "pts": [[31.2355,121.47889],[31.23322,121.47936],[31.23278,121.47756],[31.23242,121.47692],[31.23211,121.47716],[31.23307,121.48001],[31.23265,121.48358],[31.23303,121.48496],[31.23891,121.49281],[31.2401,121.49534],[31.23824,121.50353],[31.24006,121.5068],[31.24219,121.51432],[31.24284,121.52443],[31.24569,121.5349],[31.24869,121.54204],[31.25057,121.54514],[31.25252,121.54723],[31.25027,121.55159],[31.24875,121.55372],[31.2417,121.56034],[31.22972,121.56589],[31.20233,121.57233],[31.17833,121.57867],[31.15254,121.58934],[31.14985,121.58874],[31.14893,121.58907],[31.14858,121.59027],[31.14967,121.59218],[31.15405,121.60924],[31.1569,121.63175],[31.15718,121.64242],[31.15834,121.65695],[31.162,121.67039],[31.16612,121.68208],[31.16633,121.68447],[31.16531,121.68616],[31.16385,121.68697],[31.13544,121.69008],[31.13168,121.69086],[31.1139,121.69897],[31.10301,121.70305]]
-    },
-    "sh_hotel2-lujiazui": {
-      "km": 36,
-      "pts": [[31.10301,121.70305],[31.09718,121.7048],[31.09055,121.70556],[31.09051,121.70401],[31.09128,121.70239],[31.09269,121.70149],[31.09511,121.70105],[31.09561,121.70015],[31.09404,121.69796],[31.0938,121.67105],[31.08847,121.6273],[31.08838,121.61102],[31.08939,121.607],[31.0906,121.60562],[31.09248,121.60458],[31.11107,121.60251],[31.1193,121.6012],[31.1255,121.59961],[31.13366,121.59687],[31.14597,121.59143],[31.15106,121.59004],[31.16083,121.58641],[31.1769,121.57946],[31.20253,121.57262],[31.22918,121.56637],[31.2421,121.56074],[31.24366,121.55955],[31.24987,121.55265],[31.25281,121.54725],[31.25065,121.54498],[31.24867,121.54172],[31.245,121.53207],[31.243,121.52464],[31.24228,121.51416],[31.24016,121.50674],[31.2383,121.50332],[31.23865,121.50109],[31.2397,121.4998]]
-    },
     "sh_hotel2-pvg": {
       "km": 17,
       "pts": [[31.10301,121.70305],[31.09502,121.70519],[31.09055,121.70556],[31.09045,121.70463],[31.0908,121.70314],[31.09167,121.70204],[31.09253,121.70162],[31.0936,121.70209],[31.09425,121.70473],[31.09693,121.73019],[31.09625,121.75298],[31.09666,121.76122],[31.10134,121.7901],[31.10576,121.81315],[31.10686,121.81495],[31.10839,121.81632],[31.10989,121.81698],[31.11186,121.81709],[31.14355,121.80557]]
     },
-    "xintiandi-nanjing": {
-      "km": 3,
-      "pts": [[31.21957,121.47451],[31.21937,121.47388],[31.22104,121.47349],[31.22262,121.47741],[31.2276,121.47591],[31.23242,121.4727],[31.23407,121.4767],[31.23442,121.47898],[31.2355,121.47889]]
+    "qinghefang-hz_hotel": {
+      "km": 17,
+      "pts": [[30.24342,120.16897],[30.24255,120.16884],[30.2426,120.16782],[30.24511,120.1676],[30.24095,120.1675],[30.231,120.16554],[30.2246,120.16612],[30.21931,120.16862],[30.19762,120.18229],[30.18786,120.18403],[30.17487,120.18324],[30.17584,120.19302],[30.17464,120.2069],[30.175,120.21822],[30.17307,120.22595],[30.17219,120.24359],[30.17019,120.25145],[30.17093,120.25587],[30.17031,120.25782],[30.16723,120.2589],[30.1673,120.26771],[30.1665,120.26775]]
+    },
+    "hz_hotel-wuzhen": {
+      "km": 79,
+      "pts": [[30.1665,120.26775],[30.16633,120.28102],[30.17269,120.28231],[30.23879,120.28744],[30.30196,120.28493],[30.34601,120.29221],[30.36845,120.31252],[30.43722,120.31655],[30.45848,120.33609],[30.46124,120.35156],[30.47431,120.36525],[30.49628,120.40479],[30.53764,120.45007],[30.54845,120.47943],[30.59748,120.51677],[30.60544,120.5095],[30.64832,120.50209],[30.65539,120.50815],[30.65795,120.52382],[30.69098,120.50387],[30.73874,120.49458],[30.7453,120.4875]]
+    },
+    "jade-citygod": {
+      "km": 7,
+      "pts": [[31.24289,121.44075],[31.2423,121.43973],[31.2341,121.44745],[31.23084,121.44912],[31.22782,121.45162],[31.22575,121.45223],[31.22585,121.46348],[31.22879,121.47094],[31.23259,121.47778],[31.23296,121.48262],[31.23423,121.4857],[31.23146,121.4863],[31.23143,121.48801],[31.22787,121.48856]]
+    },
+    "nanjing-sh_hotel": {
+      "km": 17,
+      "pts": [[31.2355,121.47889],[31.23322,121.47936],[31.23278,121.47756],[31.23211,121.47716],[31.23307,121.48001],[31.23303,121.48496],[31.23867,121.49247],[31.2401,121.49534],[31.23843,121.50099],[31.23865,121.50415],[31.23722,121.50454],[31.23172,121.52101],[31.22448,121.53366],[31.2246,121.53484],[31.22818,121.54051],[31.23097,121.54835],[31.24587,121.57922],[31.26167,121.60366],[31.26481,121.61269],[31.27571,121.61271],[31.27571,121.61218]]
+    },
+    "sh_hotel-lujiazui": {
+      "km": 14,
+      "pts": [[31.27571,121.61218],[31.27572,121.60565],[31.27053,121.60542],[31.2604,121.60122],[31.24639,121.57994],[31.23937,121.56468],[31.23995,121.56209],[31.24366,121.55955],[31.24888,121.55388],[31.25281,121.54725],[31.24867,121.54172],[31.245,121.53207],[31.243,121.52464],[31.24228,121.51416],[31.24016,121.50674],[31.2383,121.50332],[31.23865,121.50109],[31.2397,121.4998]]
+    },
+    "lujiazui-wukang": {
+      "km": 9,
+      "pts": [[31.2397,121.4998],[31.24224,121.50197],[31.23872,121.50421],[31.23403,121.50559],[31.23166,121.49715],[31.23153,121.48608],[31.2309,121.48248],[31.22893,121.47914],[31.21485,121.4455],[31.21215,121.44318],[31.20616,121.43381]]
+    },
+    "louis-sh_hotel2": {
+      "km": 39,
+      "pts": [[31.23232,121.45828],[31.23279,121.46224],[31.22761,121.46319],[31.22368,121.46681],[31.21522,121.46591],[31.182,121.48005],[31.17976,121.47954],[31.17667,121.47445],[31.17419,121.47345],[31.13647,121.48768],[31.13264,121.48734],[31.14104,121.53472],[31.14591,121.5556],[31.14947,121.59115],[31.15398,121.60874],[31.15693,121.6321],[31.15817,121.65596],[31.1664,121.68422],[31.16385,121.68697],[31.13168,121.69086],[31.10302,121.70305]]
+    },
+    "wukang-louis": {
+      "km": 4,
+      "pts": [[31.20616,121.43381],[31.21215,121.44318],[31.21485,121.4455],[31.22075,121.4594],[31.22853,121.45848],[31.23167,121.45742],[31.23227,121.45744],[31.23232,121.45828]]
     }
   },
   "company": {
-    "name": "Top China",
-    "program": "Thượng Hải – Hàng Châu, ngủ 1 đêm Ô Trấn (No shop)",
-    "phone": "",
-    "phoneDisplay": ""
+    "name": "Đất Việt Tour",
+    "program": "Công ty CP ĐT TM DV Du lịch Đất Việt · Thượng Hải – Hàng Châu – Ô Trấn, No shopping 5N4Đ",
+    "phone": "+842873081888",
+    "phoneDisplay": "028 7308 1888",
+    "hint": "Tổng đài miễn phí 1800 6700 chỉ gọi được ở Việt Nam"
   },
   "phraseGroups": [
     {

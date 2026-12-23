@@ -93,6 +93,7 @@
   }
   function segStatus(s, t) { return t >= s.t1 ? "past" : (t >= s.t0 ? "now" : "future"); }
   function dayOf(t) {
+    for (var q = 0; q < segs.length; q++) if (t >= segs[q].t0 && t < segs[q].t1) { for (var r = 0; r < days.length; r++) if (days[r].n === segs[q].day) return days[r]; }
     var p = P(t), key = p.y + "-" + pad(p.mo) + "-" + pad(p.d);
     for (var i = 0; i < days.length; i++) if (days[i].date === key) return days[i];
     return null;
@@ -183,7 +184,7 @@
       tl += '<section class="day" id="day-' + d.n + '"><header class="day-head">';
       tl += '<p class="mono">' + n2(d.n) + " / " + WD[p.wd] + " " + pad(p.d) + "." + pad(p.mo) + (isToday ? ' <span class="tag-today">Hôm nay</span>' : "") + "</p>";
       tl += "<h2>" + fancy(d.title) + "</h2>";
-      tl += '<p class="day-meta">' + esc(d.meals) + (night ? " · Nghỉ đêm: " + esc(night.name) : " · Bay về TP.HCM") + "</p></header>";
+      tl += '<p class="day-meta">' + esc(d.meals) + (night ? " · Nghỉ đêm: " + esc(night.name) : " · " + esc(d.nightText || "Bay về TP.HCM")) + "</p></header>";
       tl += '<figure class="day-photo"><div class="bg" style="background-image:url(\'' + imgUrl(d.img, 960) + '\')"></div><figcaption class="mono">' + esc(d.title) + "</figcaption></figure>";
       tl += '<ol class="rows">';
       var k = 0;
@@ -522,7 +523,7 @@
   /* ---------- màn hình "Đưa tài xế" ---------- */
   function hotelsInOrder() { var list = []; days.forEach(function (d) { if (d.night && list.indexOf(d.night) < 0) list.push(d.night); }); return list; }
   function tonightHotel(t) {
-    if (state(t).phase === "before") return days[0].night;
+    if (state(t).phase === "before") return hotelsInOrder()[0];
     var hs = segs.filter(function (s) { return s.kind === "hotel" && s.t1 > t; });
     if (hs.length) return hs[0].places[0];
     // sáng ngày về: vẫn hiện khách sạn đêm qua cho tới khi trả phòng (khoảng 3 tiếng)
@@ -569,7 +570,7 @@
   function openContact() {
     var L0 = D.trip.leader, C = D.company || {}, h = "";
     h += '<div class="contact-card"><span class="mono">Công ty du lịch</span><div class="c-name">' + esc(C.name || "") + "</div>" + (C.program ? '<div class="c-sub">' + esc(C.program) + "</div>" : "") + "</div>";
-    if (C.phone) h += '<a class="call-block" href="tel:' + esc(C.phone) + '"><span class="mono">Tổng đài công ty · bấm để gọi</span><span class="num">' + esc(C.phoneDisplay || C.phone) + "</span></a>";
+    if (C.phone) h += '<a class="call-block" href="tel:' + esc(C.phone) + '"><span class="mono">Tổng đài công ty · bấm để gọi</span><span class="num">' + esc(C.phoneDisplay || C.phone) + "</span>" + (C.hint ? '<span class="hint">' + esc(C.hint) + "</span>" : "") + "</a>";
     h += '<div class="contact-card"><span class="mono">' + esc(L0.role) + '</span><div class="c-name">' + esc(L0.name) + "</div></div>";
     h += '<a class="call-block" href="tel:' + esc(L0.phone) + '"><span class="mono">Số điện thoại · bấm để gọi</span><span class="num">' + esc(L0.phoneDisplay || fmtPhone(L0.phone)) + '</span><span class="hint">Gọi từ Trung Quốc: ' + esc(fmtPhone(L0.phone)) + "</span></a>";
     h += '<p class="sec-h mono">Số khẩn cấp tại Trung Quốc</p>';

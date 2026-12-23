@@ -1,4 +1,4 @@
-# Lịch trình tour Trung Quốc · 24–28/12/2026
+# Lịch trình tour Trung Quốc · 23–28/12/2026
 
 Trang web xem lịch trình tour Thượng Hải – Ô Trấn – Hàng Châu. Mở trang lên là thấy ngay
 **bây giờ đang ở đâu, làm gì**, kéo lên xem việc đã làm, kéo xuống xem việc sắp tới. Bản đồ tự di chuyển theo.
